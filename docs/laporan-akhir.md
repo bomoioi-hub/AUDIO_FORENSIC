@@ -12,11 +12,11 @@ Semua fitur dalam daftar periksa bagian 58 sudah dibuat dan diuji. Pengecualiann
 
 ## 3. Pemasangan
 
-Pasang XAMPP 8.4.29, Python 3.14, FFmpeg, Composer, dan Git, lalu jalankan perintah berikut. Langkah lengkapnya ada di [panduan instalasi](installation/README.md). Selama kode belum digabungkan ke `main`, opsi `-b` wajib dipakai.
+Pasang XAMPP 8.4.29, Python 3.14, FFmpeg, Composer, dan Git, lalu jalankan perintah berikut. Langkah lengkapnya ada di [panduan instalasi](installation/README.md).
 
 ```bat
 cd C:\xampp\htdocs
-git clone -b claude/audio-forensic-ai https://github.com/bomoioi-hub/AUDIO_FORENSIC.git audio-forensic-ai
+git clone https://github.com/bomoioi-hub/AUDIO_FORENSIC.git audio-forensic-ai
 cd audio-forensic-ai
 scripts\install.bat
 ```
@@ -49,7 +49,7 @@ Cadangan dibuat dari menu Cadangan atau `scripts\backup.bat`. Pemulihan dilakuka
 
 ## 17. GitHub
 
-Kode sudah berada di cabang `claude/audio-forensic-ai`. Perubahan berikutnya dikirim dengan `git add`, `git commit`, dan `git push`. Berkas `.env`, barang bukti, cadangan, dan model sudah dikecualikan. Deskripsi dan topik repositori belum diisi. Teks yang diminta spesifikasi dapat ditempel lewat ikon roda gigi di samping **About** pada halaman repositori.
+Kode sudah berada di cabang `main`. Perubahan berikutnya dikirim dengan `git add`, `git commit`, dan `git push`. Berkas `.env`, barang bukti, cadangan, dan model sudah dikecualikan. Deskripsi repositori sudah Anda isi sendiri. Bila ingin memakai deskripsi dan topik dari spesifikasi, tempelkan teks berikut lewat ikon roda gigi di samping **About** pada halaman repositori.
 
 Deskripsi: AI-powered digital audio forensic investigation system with mandatory user registration, audio upload, timestamped transcription, speaker diarization, evidence management, chain of custody, and PDF reporting.
 
