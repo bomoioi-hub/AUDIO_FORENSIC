@@ -1,0 +1,1 @@
+<x-layout.public title="Lupa kata sandi"><div class="panel" style="max-width: 28rem"><form method="post" action="{{ route('password.email') }}">@csrf<x-input name="email" label="Email" type="email" required help="Tautan hanya terkirim bila layanan email telah dikonfigurasi." /><button class="btn btn-primary">Kirim tautan</button></form></div></x-layout.public>

@@ -6,6 +6,7 @@ use App\Exceptions\ActionError;
 use App\Models\AnalysisJob;
 use App\Models\Evidence;
 use App\Models\EvidenceDerivative;
+use App\Models\TranscriptionWord;
 use App\Services\Audit;
 use App\Services\Custody;
 use App\Services\EvidenceVault;
@@ -40,7 +41,10 @@ class EvidenceController extends Controller
         $staff = $r->user() && Gate::allows('staffView', $evidence);
         $d = $reports->evidenceData($evidence->load('file', 'case.applicant', 'case.registration', 'case.assignments.user', 'case.histories.user', 'case.reports', 'metadata'));
 
-        return view('evidence.show', $d + ['staff' => $staff, 'can' => ['examine' => $staff && Gate::allows('examine', $evidence), 'validate' => $staff && Gate::allows('validateTranscript', $evidence), 'original' => $staff && Gate::allows('downloadOriginal', $evidence)],
+        // Kata per segmen dipakai tampilan per detik; dilewati untuk rekaman sangat panjang agar halaman tetap ringan.
+        $words = $d['segments']->count() <= 4000 ? TranscriptionWord::whereIn('segment_id', $d['segments']->pluck('id'))->orderBy('id')->get(['segment_id', 'start_time', 'word'])->groupBy('segment_id')->map(fn ($g) => $g->map(fn ($w) => [(float) $w->start_time, $w->word])) : collect();
+
+        return view('evidence.show', $d + ['staff' => $staff, 'words' => $words, 'can' => ['examine' => $staff && Gate::allows('examine', $evidence), 'validate' => $staff && Gate::allows('validateTranscript', $evidence), 'original' => $staff && Gate::allows('downloadOriginal', $evidence)],
             'region' => $staff ? $evidence->result('spectrogram_region') : null, 'exports' => $staff ? array_keys(Exporter::FORMATS) : self::APPLICANT_EXPORTS, 'active' => $evidence->jobs()->whereIn('status', ['queued', 'running'])->get()]);
     }
 

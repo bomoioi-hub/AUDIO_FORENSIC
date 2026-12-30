@@ -1,18 +1,7 @@
 import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
-import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-    plugins: [
-        laravel({
-            input: ['resources/css/app.css', 'resources/js/app.js'],
-            refresh: true,
-        }),
-        tailwindcss(),
-    ],
-    server: {
-        watch: {
-            ignored: ['**/storage/framework/views/**'],
-        },
-    },
+    plugins: [laravel({ input: ['resources/css/app.css', 'resources/js/app.js', 'resources/js/register.js', 'resources/js/status.js', 'resources/js/dashboard.js', 'resources/js/exam.js'], refresh: true })],
+    build: { chunkSizeWarningLimit: 700 },
 });

@@ -29,6 +29,7 @@ def _accept(kind: str, ref: rq.AudioRef, fn):
 def health():
     s = get_settings()
     ff, fp = ffmpeg.version(s.ffmpeg_path), ffmpeg.version(s.ffprobe_path)
+    s.work_root.mkdir(parents=True, exist_ok=True)
     return {
         "status": "ok" if ff and fp and s.work_root.is_dir() else "degraded", "version": VERSION,
         "ffmpeg": ff, "ffprobe": fp, "work_root_ready": s.work_root.is_dir(),

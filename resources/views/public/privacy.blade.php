@@ -1,0 +1,1 @@
+<x-layout.public title="Kebijakan privasi"><div class="panel prose">@foreach (preg_split('/\R{2,}/', trim($setting('privacy_policy'))) as $p)<p>{{ $p }}</p>@endforeach<p class="small muted mb-0">Versi kebijakan {{ config('afai.policy_version') }}. Masa retensi barang bukti {{ $setting('retention_days') }} hari sejak registrasi.</p></div></x-layout.public>

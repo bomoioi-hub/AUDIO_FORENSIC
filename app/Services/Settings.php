@@ -17,6 +17,12 @@ class Settings
         return $this->all()[$key] ?? config("afai.settings.$key.3");
     }
 
+    /** Memungkinkan $setting('kunci') di Blade. */
+    public function __invoke(string $key): ?string
+    {
+        return $this->get($key);
+    }
+
     public function int(string $key): int
     {
         return (int) $this->get($key);

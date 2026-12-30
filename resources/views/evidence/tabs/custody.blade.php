@@ -1,0 +1,1 @@
+<div class="panel"><div class="panel-head"><h2>Chain of custody</h2><a class="btn btn-sm btn-quiet" href="{{ route('evidence.export', [$e, 'custody-pdf']) }}">Unduh PDF</a></div><x-custody-table :rows="$custody" /></div>

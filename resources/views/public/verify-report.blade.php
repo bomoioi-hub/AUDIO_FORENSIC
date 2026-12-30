@@ -1,0 +1,7 @@
+@php($ok = $v->status === 'valid')
+<x-layout.public title="Verifikasi laporan">
+<div class="panel"><p class="h5"><x-tag :k="$ok ? 'completed' : 'failed'" :label="$ok ? 'Laporan ini berlaku' : 'Laporan ini telah dicabut dan tidak berlaku'" class="fs-5 wrap" /></p>
+<dl class="dl mt-3"><dt>Nomor laporan</dt><dd class="mono">{{ $v->report->report_number }}</dd><dt>Instansi penerbit</dt><dd>{{ $institution->name }}</dd><dt>Tanggal terbit</dt><dd>{{ \App\Support\Format::date($v->report->issue_date ?? $v->report->published_at, false) }}</dd><dt>Status</dt><dd>{{ $ok ? 'Valid' : 'Dicabut' }}</dd><dt>Versi</dt><dd>{{ $v->reportVersion?->version ?? $v->report->version }}</dd>@if ($v->report->revoked_at)<dt>Tanggal pencabutan</dt><dd>{{ \App\Support\Format::date($v->report->revoked_at, false) }}</dd>@endif</dl>
+<p class="small muted mt-3 mb-0">Halaman ini memastikan laporan terdaftar pada sistem penerbit. Bandingkan nomor dan versinya dengan dokumen yang Anda pegang. Isi pemeriksaan tidak ditampilkan.</p></div>
+@auth @can('view', $v->report)<div class="panel"><h2>Bandingkan hash PDF</h2><p class="muted">Khusus petugas berwenang. PDF yang dicetak ulang, dipindai, atau disimpan ulang akan memiliki hash berbeda.</p><form method="post" enctype="multipart/form-data" action="{{ route('verify.hash', $v) }}">@csrf<x-input name="file" label="Berkas PDF" type="file" accept="application/pdf" /><x-input name="sha256" label="atau nilai SHA-256" class="mono" /><button class="btn btn-primary">Periksa</button></form></div>@endcan @endauth
+</x-layout.public>

@@ -38,7 +38,7 @@ class Health
         return $this->timed(function () {
             $h = $this->ai->health();
 
-            return [$h['status'], 'Versi '.$h['version'].'. '.($h['diarization']['note'] ?? 'Model diarization siap.')];
+            return [$h['status'], ($h['status'] === 'ok' ? '' : 'FFmpeg atau folder kerja tidak dapat diakses oleh layanan Python. ').'Versi '.$h['version'].'. '.($h['diarization']['note'] ?? 'Model diarization siap.')];
         });
     }
 

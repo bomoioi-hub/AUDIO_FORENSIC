@@ -1,0 +1,5 @@
+<x-layout.app title="Registrasi pemohon">
+<div class="panel"><form class="d-flex gap-2 mb-3" style="max-width: 32rem"><input class="form-control" type="search" name="q" value="{{ $q }}" placeholder="Nomor, nama, atau institusi" aria-label="Cari registrasi"><button class="btn btn-quiet">Cari</button></form>
+<div class="table-responsive"><table class="table"><thead><tr><th>Nomor registrasi</th><th>Pemohon</th><th>Institusi</th><th>Kasus</th><th>Tanggal</th><th>Status</th></tr></thead><tbody>
+@forelse ($rows as $r)<tr><td><a class="mono" href="{{ route('registrations.show', $r) }}">{{ $r->registration_number }}</a></td><td>{{ $r->applicant->full_name }}</td><td>{{ $r->applicant->institution_name }}</td><td class="mono"><a href="{{ route('cases.show', $r->case) }}">{{ $r->case->case_number }}</a></td><td>{{ \App\Support\Format::date($r->submitted_at) }}</td><td><x-tag :k="$r->case->status" list="CASE_STATUS" /></td></tr>
+@empty<tr><td colspan="6" class="empty">Tidak ada registrasi yang cocok.</td></tr>@endforelse</tbody></table></div>{{ $rows->links() }}</div></x-layout.app>

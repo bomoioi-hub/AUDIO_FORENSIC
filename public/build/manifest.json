@@ -1,0 +1,103 @@
+{
+  "_bootstrap.esm-BE1rxCK_.js": {
+    "file": "assets/bootstrap.esm-BE1rxCK_.js",
+    "name": "bootstrap.esm"
+  },
+  "_lib-mUqHshrz.js": {
+    "file": "assets/lib-mUqHshrz.js",
+    "name": "lib"
+  },
+  "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2": {
+    "file": "assets/ibm-plex-mono-latin-400-normal-DTeCSTVy.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2": {
+    "file": "assets/ibm-plex-mono-latin-500-normal-drBo8nZk.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2": {
+    "file": "assets/ibm-plex-sans-latin-400-normal-CvLX4pFo.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-500-normal.woff2": {
+    "file": "assets/ibm-plex-sans-latin-500-normal-BHcJlBjt.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-500-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2": {
+    "file": "assets/ibm-plex-sans-latin-600-normal-BHbqmqLR.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2"
+  },
+  "node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff": {
+    "file": "assets/bootstrap-icons-BHUGvtHM.woff",
+    "src": "node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff"
+  },
+  "node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff2": {
+    "file": "assets/bootstrap-icons-DJdhg9lH.woff2",
+    "src": "node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff2"
+  },
+  "node_modules/datatables.net-bs5/js/dataTables.bootstrap5.mjs": {
+    "file": "assets/dataTables.bootstrap5-tLMTdH1S.js",
+    "name": "dataTables.bootstrap5",
+    "src": "node_modules/datatables.net-bs5/js/dataTables.bootstrap5.mjs",
+    "isDynamicEntry": true
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-CIcbGGJv.css",
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "name": "app",
+    "names": [
+      "app.css"
+    ]
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-D0r3gmPj.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "imports": [
+      "_bootstrap.esm-BE1rxCK_.js",
+      "_lib-mUqHshrz.js"
+    ],
+    "dynamicImports": [
+      "node_modules/datatables.net-bs5/js/dataTables.bootstrap5.mjs"
+    ]
+  },
+  "resources/js/dashboard.js": {
+    "file": "assets/dashboard-BMRJ1jRj.js",
+    "name": "dashboard",
+    "src": "resources/js/dashboard.js",
+    "isEntry": true,
+    "imports": [
+      "_lib-mUqHshrz.js"
+    ]
+  },
+  "resources/js/exam.js": {
+    "file": "assets/exam-BIV8JWFP.js",
+    "name": "exam",
+    "src": "resources/js/exam.js",
+    "isEntry": true,
+    "imports": [
+      "_bootstrap.esm-BE1rxCK_.js",
+      "_lib-mUqHshrz.js"
+    ]
+  },
+  "resources/js/register.js": {
+    "file": "assets/register-YIPuKzrh.js",
+    "name": "register",
+    "src": "resources/js/register.js",
+    "isEntry": true,
+    "imports": [
+      "_lib-mUqHshrz.js"
+    ]
+  },
+  "resources/js/status.js": {
+    "file": "assets/status-Bz6JNjKS.js",
+    "name": "status",
+    "src": "resources/js/status.js",
+    "isEntry": true,
+    "imports": [
+      "_lib-mUqHshrz.js"
+    ]
+  }
+}

@@ -17,7 +17,7 @@ trait AppendOnly
         static::deleting(fn () => throw new LogicException('Catatan ini hanya dapat ditambah, tidak dapat dihapus.'));
     }
 
-    public static function append(array $data): static
+    public static function record(array $data): static
     {
         return DB::transaction(function () use ($data) {
             $m = new static($data);

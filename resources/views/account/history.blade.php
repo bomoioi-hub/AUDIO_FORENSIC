@@ -1,0 +1,4 @@
+<x-layout.app title="Riwayat pemeriksaan"><x-slot:actions><a class="btn btn-primary" href="{{ route('register') }}">Registrasi baru</a></x-slot:actions>
+<div class="panel"><div class="table-responsive"><table class="table"><thead><tr><th>Registrasi</th><th>Kasus</th><th>Tanggal</th><th>Barang bukti</th><th>Status</th></tr></thead><tbody>
+@forelse ($rows as $r)<tr><td><a class="mono" href="{{ route('status.show', $r) }}">{{ $r->registration_number }}</a></td><td>{{ $r->case->title }}<div class="small muted mono">{{ $r->case->case_number }}</div></td><td>{{ \App\Support\Format::date($r->submitted_at) }}</td><td>{{ $r->case->evidences->count() }}</td><td><x-tag :k="$r->case->status" list="CASE_STATUS" /></td></tr>
+@empty<tr><td colspan="5" class="empty">Belum ada pemeriksaan. Registrasi yang dibuat tanpa akun dapat ditautkan dari halaman statusnya.</td></tr>@endforelse</tbody></table></div>{{ $rows->links() }}</div></x-layout.app>

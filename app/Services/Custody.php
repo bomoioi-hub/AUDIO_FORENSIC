@@ -14,7 +14,7 @@ class Custody
         $user = auth()->user();
         $hash = $evidence?->file?->sha256;
 
-        return CustodyLog::append($data + [
+        return CustodyLog::record($data + [
             'case_id' => $case->id, 'evidence_id' => $evidence?->id, 'user_id' => $user?->id, 'activity' => $activity,
             'actor_name' => $user?->name ?? 'Sistem', 'actor_institution' => $user ? InstitutionSetting::current()->name : null,
             'hash_before' => $hash, 'hash_after' => $hash,

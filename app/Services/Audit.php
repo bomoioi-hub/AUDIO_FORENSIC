@@ -15,7 +15,7 @@ class Audit
     public function log(string $action, ?Model $subject = null, array $before = [], array $after = [], string $status = 'berhasil', ?string $actor = null): void
     {
         $user = auth()->user();
-        AuditLog::append([
+        AuditLog::record([
             'user_id' => $user?->id,
             'actor' => $actor ?? $user?->name ?? (app()->runningInConsole() && ! app()->runningUnitTests() ? 'Sistem' : 'Pengunjung'),
             'action' => $action,
