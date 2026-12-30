@@ -89,9 +89,13 @@ jobs:
           # MD5 yang diterbitkan SourceForge untuk berkas ini.
           $md5 = (Get-FileHash xampp-installer.exe -Algorithm MD5).Hash
           if ($md5 -ne 'C392D0EBF5E75116509E9752583C906C') { throw "Checksum XAMPP tidak cocok: $md5" }
-          $p = Start-Process .\xampp-installer.exe -ArgumentList '--mode','unattended','--unattendedmodeui','none','--launchapps','0','--prefix','C:\xampp' -Wait -PassThru
+          $p = Start-Process .\xampp-installer.exe -ArgumentList '--mode','unattended','--unattendedmodeui','none','--prefix','C:\xampp' -Wait -PassThru
           "Kode keluar pemasang: $($p.ExitCode)"
-          Get-ChildItem $env:TEMP -Filter '*installer*.log' | ForEach-Object { $_.FullName; Get-Content $_ -Tail 40 }
+          if (-not (Test-Path C:\xampp\php\php.exe)) {
+            Get-ChildItem $env:TEMP -Filter '*installer*.log' | ForEach-Object { $_.FullName; Get-Content $_ -Tail 40 }
+            cmd /c "xampp-installer.exe --help > help.txt 2>&1"; Get-Content help.txt
+            throw 'XAMPP tidak terpasang.'
+          }
           C:\xampp\php\php.exe -v
           C:\xampp\php\php.exe -m
       - uses: actions/checkout@v4
