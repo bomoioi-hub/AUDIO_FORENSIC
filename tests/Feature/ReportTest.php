@@ -41,6 +41,7 @@ class ReportTest extends TestCase
         $publish($l);
         $this->actingAs($x)->post(route('reports.submit', $r))->assertRedirect();
         $this->assertSame('menunggu_review', $r->refresh()->status);
+        $this->assertNotNull($r->case->fresh()->examined_at);
         $publish($l);
         $publish($x);
         $publish($v);

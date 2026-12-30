@@ -115,19 +115,40 @@ class DemoSeeder extends Seeder
         Auth::logout();
     }
 
+    /** Koreksi seperti yang dilakukan pemeriksa, memakai naskah audio sintetis sebagai hasil mendengarkan. */
+    private function correct($e, User $by): void
+    {
+        $truth = json_decode(file_get_contents(base_path('sample-data/ground-truth.json')), true)[$e->file->original_name]['segments'] ?? [];
+        $segs = $e->transcription?->segments()->where('kind', 'speech')->orderBy('start_time')->get() ?? collect();
+        foreach ($truth as $t) {
+            $mine = $segs->filter(fn ($s) => ($m = ($s->start_time + $s->end_time) / 2) >= $t['start'] - 0.5 && $m < $t['end'] + 0.5)->values();
+            $parts = $mine->count() === 1 ? [$t['text']] : preg_split('/(?<=[.?!])\s+/', $t['text']);
+            if (count($parts) !== $mine->count()) {
+                continue;
+            }
+            foreach ($mine as $i => $s) {
+                if ($s->text !== $parts[$i]) {
+                    $s->revisions()->create(['user_id' => $by->id, 'field' => 'teks', 'old_value' => $s->text, 'new_value' => $parts[$i], 'reason' => 'Dikoreksi setelah didengarkan']);
+                    $s->update(['text' => $parts[$i], 'is_edited' => true]);
+                }
+            }
+        }
+    }
+
     private function report(ForensicCase $case, array $u): void
     {
         $s = app(ReportService::class);
         Auth::login($u['pemeriksa']);
         foreach ($case->evidences as $e) {
             app(EvidenceVault::class)->verify($e, 'manual');
+            $this->correct($e, $u['pemeriksa']);
             $e->transcription?->update(['validated_at' => now(), 'validated_by' => $u['pemeriksa']->id]);
-            app(Audit::class)->log('validasi_transkripsi', $e, after: ['contoh' => true]);
+            app(Audit::class)->log('validasi_transkripsi', $e, after: ['koreksi' => $e->transcription?->segments()->where('is_edited', true)->count()]);
         }
         $r = $s->create($case, $u['pemeriksa']);
         $r->update(['content' => ['temuan_pemeriksa' => 'Isi bagian ini adalah contoh penulisan untuk data demonstrasi. Kedua rekaman memuat percakapan dua suara sintetis.', 'interpretasi' => 'Percakapan pada rekaman pertama membicarakan pemindahan jadwal rapat. Pembagian suara menjadi dua label konsisten dengan hasil mendengarkan.',
-            'kesesuaian' => 'Hasil transkripsi dan pemisahan pembicara sejalan dengan hasil mendengarkan pada bagian yang diperiksa.', 'belum_pasti' => 'Identitas pemilik suara tidak diperiksa dan tidak disimpulkan.',
-            'kesimpulan_fakta' => 'Nilai hash kedua berkas sama dengan nilai saat penerimaan. Data teknis setiap berkas tercantum pada BAB IV.', 'kesimpulan_ai' => 'Transkripsi dihasilkan model dan dinyatakan tervalidasi oleh pemeriksa contoh.',
+            'kesesuaian' => 'Pemisahan pembicara sejalan dengan hasil mendengarkan. Beberapa kata pada transkripsi otomatis keliru dan sudah dikoreksi.', 'belum_pasti' => 'Identitas pemilik suara tidak diperiksa dan tidak disimpulkan.',
+            'kesimpulan_fakta' => 'Nilai hash kedua berkas sama dengan nilai saat penerimaan. Data teknis setiap berkas tercantum pada BAB IV.', 'kesimpulan_ai' => 'Transkripsi awal dihasilkan model, lalu dikoreksi dan divalidasi oleh pemeriksa contoh. Teks asli model tetap tersimpan.',
             'kesimpulan_pemeriksa' => 'Rekaman pertama memuat kesepakatan memindahkan rapat ke hari Kamis pukul sepuluh pagi. Laporan ini adalah data demonstrasi dan tidak menggambarkan kasus nyata.'] + $r->content, 'issue_date' => now(), 'conclusion_confirmed_at' => now(), 'conclusion_confirmed_by' => $u['pemeriksa']->id]);
         $s->submit($r, $u['pemeriksa']);
         Auth::login($u['reviewer']);

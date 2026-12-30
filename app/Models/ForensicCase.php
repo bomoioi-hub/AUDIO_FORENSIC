@@ -71,7 +71,8 @@ class ForensicCase extends Model
             return;
         }
         $from = $this->status;
-        $this->update(['status' => $status]);
+        // Tanggal mulai diisi saat kasus pertama kali masuk pemeriksaan atau langsung diajukan ke reviewer.
+        $this->update(['status' => $status] + (in_array($status, ['pemeriksaan', 'menunggu_review'], true) && ! $this->examined_at ? ['examined_at' => now()] : []));
         $this->histories()->create(['from_status' => $from, 'to_status' => $status, 'note' => $note, 'user_id' => $userId ?? auth()->id()]);
     }
 }

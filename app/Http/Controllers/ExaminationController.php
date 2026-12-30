@@ -45,7 +45,6 @@ class ExaminationController extends Controller
         $job = $pipeline->start($evidence, $type, $o);
         if ($evidence->case->status === 'menunggu_pemeriksa') {
             $evidence->case->moveTo('pemeriksaan', 'Pemeriksa menjalankan analisis');
-            $evidence->case->update(['examined_at' => $evidence->case->examined_at ?? now()]);
         }
 
         return $r->expectsJson() ? response()->json($this->jobData($job), 202) : back()->with('success', AnalysisPipeline::TYPES[$type].' masuk antrean.');

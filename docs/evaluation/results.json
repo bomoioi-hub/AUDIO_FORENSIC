@@ -1,0 +1,307 @@
+{
+  "versi": {
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.9.5",
+    "sherpa-onnx": "2.0.4",
+    "librosa": "1.0.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "soundfile": "0.14.0",
+    "matplotlib": "3.11.2",
+    "fastapi": "0.170.4",
+    "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers"
+  },
+  "model": "faster-whisper small, CPU int8, bahasa id",
+  "suntingan": [
+    {
+      "format": "WAV",
+      "jenis": "utuh",
+      "ditandai": 0,
+      "jumlah": 25
+    },
+    {
+      "format": "WAV",
+      "jenis": "sisipan dari latar berbeda",
+      "ditandai": 20,
+      "jumlah": 25
+    },
+    {
+      "format": "WAV",
+      "jenis": "penghapusan pada latar sama",
+      "ditandai": 0,
+      "jumlah": 25
+    },
+    {
+      "format": "WAV",
+      "jenis": "jeda nol digital",
+      "ditandai": 25,
+      "jumlah": 25
+    },
+    {
+      "format": "MP3 64 kbps",
+      "jenis": "utuh",
+      "ditandai": 0,
+      "jumlah": 25
+    },
+    {
+      "format": "MP3 64 kbps",
+      "jenis": "sisipan dari latar berbeda",
+      "ditandai": 22,
+      "jumlah": 25
+    },
+    {
+      "format": "MP3 64 kbps",
+      "jenis": "penghapusan pada latar sama",
+      "ditandai": 0,
+      "jumlah": 25
+    },
+    {
+      "format": "MP3 64 kbps",
+      "jenis": "jeda nol digital",
+      "ditandai": 25,
+      "jumlah": 25
+    }
+  ],
+  "ucapan": [
+    {
+      "kondisi": "bersih",
+      "wer": 0.1743119266055046,
+      "cer": 0.046511627906976744,
+      "kata_acuan": 109,
+      "der": 0.02201642495194828,
+      "der_terlewat": 0.0015726017822820198,
+      "der_salah_alarm": 0.02044382316966626,
+      "der_tertukar": 0.0,
+      "pembicara_terdeteksi": [
+        2,
+        2,
+        2
+      ],
+      "real_time_factor": 0.2504038772213247,
+      "teks": {
+        "rapat-jadwal": {
+          "acuan": "selamat pagi apakah barang sudah diterima di kantor sudah diterima tadi pagi nanti saya kirimkan kembali dokumennya baik rapat kita pindahkan ke hari kamis pukul sepuluh pagi baik saya akan memberi tahu semua anggota tim tentang perubahan jadwal rapat terima kasih jangan lupa membawa laporan keuangan bulan ini",
+          "keluaran": "selamat pagi apakah barang sudah diterima di kantor sudah diterima tadi pagi nanti saya kirimkan kembali dokumennya baik rapat kita pindahkan ke hari kami spukul sepuluh pagi baik saya akan memberi taruh semuanya bota tim tentang perubahan jadwal rapat terima kasih jangan lupa membawa laporan ke uangan bulan ini"
+        },
+        "pesanan-barang": {
+          "acuan": "halo saya ingin menanyakan pesanan barang nomor dua belas pesanan itu sudah dikirim kemarin sore melalui kurir apakah alamat pengirimannya sudah benar alamatnya gudang utama di jalan merdeka barang akan tiba besok pagi",
+          "keluaran": "halo saya ini menanyakan pesanan barang nomor dua belas pesanan itu sudah dikirim kemarin sore melalui kuri apakah alamat pengirimannya sudah benar alamatnya gutan utama di jalan merdeka barang akan tiba besok pagi"
+        },
+        "wawancara": {
+          "acuan": "silakan ceritakan kegiatan penelitian anda tahun ini tahun ini kami meneliti pengenalan suara untuk bahasa daerah apa tantangan terbesarnya tantangan terbesar adalah data suara yang masih sangat sedikit",
+          "keluaran": "silakan ceritakan kegiatan peneliti ananda tahun ini tahun ini kami meneliti penyanyi suara untuk bahasa naerah apa tantangan terbesarnya tantangan terbesaran alat nata suara yang masih sajat senyiki"
+        }
+      }
+    },
+    {
+      "kondisi": "derau, SNR 20 dB",
+      "wer": 0.25688073394495414,
+      "cer": 0.0506155950752394,
+      "kata_acuan": 109,
+      "der": 0.02184169142058361,
+      "der_terlewat": 0.0017473353136466887,
+      "der_salah_alarm": 0.020094356106936922,
+      "der_tertukar": 0.0,
+      "pembicara_terdeteksi": [
+        2,
+        2,
+        2
+      ],
+      "real_time_factor": 0.2191889597765669,
+      "teks": {
+        "rapat-jadwal": {
+          "acuan": "selamat pagi apakah barang sudah diterima di kantor sudah diterima tadi pagi nanti saya kirimkan kembali dokumennya baik rapat kita pindahkan ke hari kamis pukul sepuluh pagi baik saya akan memberi tahu semua anggota tim tentang perubahan jadwal rapat terima kasih jangan lupa membawa laporan keuangan bulan ini",
+          "keluaran": "selamat pagi apakah barang sudah diterima di kantor sudah diterima tadi pagi nanti saya kirimkan kembali dokumennya baik rapat kita pindahkan ke hari kami spukul sepuluh pagi baik saya akan memberitahu semua angkota tim tentang perubahan darwal rapat terima kasih nangan lupa membawa laporan keuangan bulan ini"
+        },
+        "pesanan-barang": {
+          "acuan": "halo saya ingin menanyakan pesanan barang nomor dua belas pesanan itu sudah dikirim kemarin sore melalui kurir apakah alamat pengirimannya sudah benar alamatnya gudang utama di jalan merdeka barang akan tiba besok pagi",
+          "keluaran": "halo saya ingin menanyakan pesanan barang nomor dua belas pesanan itu sudah dikirin kemarin sore melalui kurri apakah alamat peniriman yang sudah penat alamatnya gutan utama di dalam merteka barang akan tiba besok pagi"
+        },
+        "wawancara": {
+          "acuan": "silakan ceritakan kegiatan penelitian anda tahun ini tahun ini kami meneliti pengenalan suara untuk bahasa daerah apa tantangan terbesarnya tantangan terbesar adalah data suara yang masih sangat sedikit",
+          "keluaran": "silakan ceritakan kegiatan peneliti ananda tabun ini tabun ini kami meneliti penyengalan suara untuk bahasa naerah apa tantanian terbesarnya tantanian terbesaran alat nata suara yang masih sanat senikit"
+        }
+      }
+    },
+    {
+      "kondisi": "derau, SNR 10 dB",
+      "wer": 0.3577981651376147,
+      "cer": 0.08344733242134063,
+      "kata_acuan": 109,
+      "der": 0.023938493796959635,
+      "der_terlewat": 0.0017473353136466887,
+      "der_salah_alarm": 0.022191158483312948,
+      "der_tertukar": 0.0,
+      "pembicara_terdeteksi": [
+        2,
+        2,
+        2
+      ],
+      "real_time_factor": 0.17770597738287558,
+      "teks": {
+        "rapat-jadwal": {
+          "acuan": "selamat pagi apakah barang sudah diterima di kantor sudah diterima tadi pagi nanti saya kirimkan kembali dokumennya baik rapat kita pindahkan ke hari kamis pukul sepuluh pagi baik saya akan memberi tahu semua anggota tim tentang perubahan jadwal rapat terima kasih jangan lupa membawa laporan keuangan bulan ini",
+          "keluaran": "selamat pagi apakah barang sunat di terima di kantor sunat di terima tadi pagi nanti saya kirimkan kembali dokumennya maik rapat kita pinakan ke hari kami spukul sepuluh pagi maik saya akan memberitahu semua angkota tim tentang perumahan dan walrapat terima kasih jangan lupa membawa laporan keuangan bulan ini"
+        },
+        "pesanan-barang": {
+          "acuan": "halo saya ingin menanyakan pesanan barang nomor dua belas pesanan itu sudah dikirim kemarin sore melalui kurir apakah alamat pengirimannya sudah benar alamatnya gudang utama di jalan merdeka barang akan tiba besok pagi",
+          "keluaran": "halo saya ingin menanyakan pesanan barang nomor dua belas pesanan itu sudah dikirim kemarin sore melalui kuri apakah alamat peniriman yang sudah penat alamatnya guna nutama di jalan merbekah maranya kantima besok pagi"
+        },
+        "wawancara": {
+          "acuan": "silakan ceritakan kegiatan penelitian anda tahun ini tahun ini kami meneliti pengenalan suara untuk bahasa daerah apa tantangan terbesarnya tantangan terbesar adalah data suara yang masih sangat sedikit",
+          "keluaran": "silakan ceritakan kegiatan peneliti anda tapu nini tapu nini kami meneliti penyengalan suara untuk kapan sana era apa tantangan terbesarnya tantangan terbesaran alat nata suara yang masih sangat sedikit"
+        }
+      }
+    },
+    {
+      "kondisi": "derau, SNR 5 dB",
+      "wer": 0.5045871559633027,
+      "cer": 0.13679890560875513,
+      "kata_acuan": 109,
+      "der": 0.03110256858291106,
+      "der_terlewat": 0.0015726017822820198,
+      "der_salah_alarm": 0.02952996680062904,
+      "der_tertukar": 0.0,
+      "pembicara_terdeteksi": [
+        2,
+        2,
+        2
+      ],
+      "real_time_factor": 0.193450343637907,
+      "teks": {
+        "rapat-jadwal": {
+          "acuan": "selamat pagi apakah barang sudah diterima di kantor sudah diterima tadi pagi nanti saya kirimkan kembali dokumennya baik rapat kita pindahkan ke hari kamis pukul sepuluh pagi baik saya akan memberi tahu semua anggota tim tentang perubahan jadwal rapat terima kasih jangan lupa membawa laporan keuangan bulan ini",
+          "keluaran": "selamat pagi apakah barang sunat di terima di kantor sunat di terima pagi pagi nanti saya kirimkan kembali otumennya maik rapa kita binatkan kembali kami seputul sepuluh pagi maik saya akan memberitahu semua anggotatin tentang kerumatan dan warrapa terima kasih dan yang lupa membawa laporan kewangan bulan ini"
+        },
+        "pesanan-barang": {
+          "acuan": "halo saya ingin menanyakan pesanan barang nomor dua belas pesanan itu sudah dikirim kemarin sore melalui kurir apakah alamat pengirimannya sudah benar alamatnya gudang utama di jalan merdeka barang akan tiba besok pagi",
+          "keluaran": "halo sayang ini menanyakan pesanan barang nomor dua belas pesanan itu sudah dikirim kemarin sore melalui kuri apa kata lama penidimanya sudah penat alamaknya dungan utama di dalam berbeka maranya kantima besok pagi"
+        },
+        "wawancara": {
+          "acuan": "silakan ceritakan kegiatan penelitian anda tahun ini tahun ini kami meneliti pengenalan suara untuk bahasa daerah apa tantangan terbesarnya tantangan terbesar adalah data suara yang masih sangat sedikit",
+          "keluaran": "silahkan ceritakan kegiatan peneliti yang anda tapu nilih tapu nilih kami meneliti penyengalan suara untuk kehasaran era apa tantangan terbesarnya tantangan terbesaran alat natas suara yang masih sangat seriki"
+        }
+      }
+    },
+    {
+      "kondisi": "derau, SNR 0 dB",
+      "wer": 0.5871559633027523,
+      "cer": 0.2421340629274966,
+      "kata_acuan": 109,
+      "der": 0.030403634457452384,
+      "der_terlewat": 0.00034946706272933774,
+      "der_salah_alarm": 0.03005416739472305,
+      "der_tertukar": 0.0,
+      "pembicara_terdeteksi": [
+        2,
+        2,
+        2
+      ],
+      "real_time_factor": 0.43084800525724926,
+      "teks": {
+        "rapat-jadwal": {
+          "acuan": "selamat pagi apakah barang sudah diterima di kantor sudah diterima tadi pagi nanti saya kirimkan kembali dokumennya baik rapat kita pindahkan ke hari kamis pukul sepuluh pagi baik saya akan memberi tahu semua anggota tim tentang perubahan jadwal rapat terima kasih jangan lupa membawa laporan keuangan bulan ini",
+          "keluaran": "selamat pagi apakah akan sudah terima di kantor sudah terima pagi pagi nanti saya kirinkan kembali botumennya maik apakah kita akan terima di kami sepuluh pagi maik saya akan memberitahu semua anggotatin tentang perumahan yang lalu apa terima kasih langang langungka menemaklah dan portangkan langang langungka ini"
+        },
+        "pesanan-barang": {
+          "acuan": "halo saya ingin menanyakan pesanan barang nomor dua belas pesanan itu sudah dikirim kemarin sore melalui kurir apakah alamat pengirimannya sudah benar alamatnya gudang utama di jalan merdeka barang akan tiba besok pagi",
+          "keluaran": "halo sayang ini menanyakan pesanan barang yomo tuavela pesanan itu sudah dikirim kemarin sudah berlalu ditutupi apakah bahan bahan ini memangnya sudah penat alamaknya sudah ditambah di dalam merdeka makan makan tiba besok lagi"
+        },
+        "wawancara": {
+          "acuan": "silakan ceritakan kegiatan penelitian anda tahun ini tahun ini kami meneliti pengenalan suara untuk bahasa daerah apa tantangan terbesarnya tantangan terbesar adalah data suara yang masih sangat sedikit",
+          "keluaran": "silakan ceritakan terbiakan kerelihan anda tahu nidhi tahu nidhi kami meneriti penelituan suara untuk kepasaradaan apa kan kanan terbesar kanan terbesar adalah tata suara yang masih sangat sedikit"
+        }
+      }
+    },
+    {
+      "kondisi": "MP3 32 kbps",
+      "wer": 0.26605504587155965,
+      "cer": 0.0560875512995896,
+      "kata_acuan": 109,
+      "der": 0.024113227328324306,
+      "der_terlewat": 0.0017473353136466887,
+      "der_salah_alarm": 0.022365892014677615,
+      "der_tertukar": 0.0,
+      "pembicara_terdeteksi": [
+        2,
+        2,
+        2
+      ],
+      "real_time_factor": 0.18674187453793709,
+      "teks": {
+        "rapat-jadwal": {
+          "acuan": "selamat pagi apakah barang sudah diterima di kantor sudah diterima tadi pagi nanti saya kirimkan kembali dokumennya baik rapat kita pindahkan ke hari kamis pukul sepuluh pagi baik saya akan memberi tahu semua anggota tim tentang perubahan jadwal rapat terima kasih jangan lupa membawa laporan keuangan bulan ini",
+          "keluaran": "selamat pagi apakah barang sudah diterima di kantor sudah diterima tadi pagi nanti saya kirimkan kembali dokumennya baik rapat kita pindahkan ke hari kami spukul sepuluh pagi baik saya akan memberi taruh semua angkota tim tentan perubahan janual rapat terima kasih nganan lupa membawa laporan ke uangan bulan ini"
+        },
+        "pesanan-barang": {
+          "acuan": "halo saya ingin menanyakan pesanan barang nomor dua belas pesanan itu sudah dikirim kemarin sore melalui kurir apakah alamat pengirimannya sudah benar alamatnya gudang utama di jalan merdeka barang akan tiba besok pagi",
+          "keluaran": "halo saya ingin menanyakan pesanan barang nomor dua belas pesanan itu sudah dikirim kemarin sore melalui kuri apakah lahmat peniriman ya sudah benar alamatiya guna lutama di jalan merdeka barang akan tiba besok pagi"
+        },
+        "wawancara": {
+          "acuan": "silakan ceritakan kegiatan penelitian anda tahun ini tahun ini kami meneliti pengenalan suara untuk bahasa daerah apa tantangan terbesarnya tantangan terbesar adalah data suara yang masih sangat sedikit",
+          "keluaran": "silakan ceritakan kegiatan penelitian anda tapu nini tapu nini kami meneliti penyengalan suara untuk bahasa naerah apa tantangan terbesar nia tantangan terbesaran alah nata suara yang masih sajat seniki"
+        }
+      }
+    },
+    {
+      "kondisi": "Opus 8 kbps",
+      "wer": 0.3486238532110092,
+      "cer": 0.06839945280437756,
+      "kata_acuan": 109,
+      "der": 0.1134020618556701,
+      "der_terlewat": 0.006290407129128079,
+      "der_salah_alarm": 0.011881880132797484,
+      "der_tertukar": 0.09522977459374454,
+      "pembicara_terdeteksi": [
+        3,
+        2,
+        2
+      ],
+      "real_time_factor": 0.1927658059746447,
+      "teks": {
+        "rapat-jadwal": {
+          "acuan": "selamat pagi apakah barang sudah diterima di kantor sudah diterima tadi pagi nanti saya kirimkan kembali dokumennya baik rapat kita pindahkan ke hari kamis pukul sepuluh pagi baik saya akan memberi tahu semua anggota tim tentang perubahan jadwal rapat terima kasih jangan lupa membawa laporan keuangan bulan ini",
+          "keluaran": "selamat pagi apakah barang sudah diterima di kantor sudah diterima tadi pagi nanti saya kirimkan kembali dokumennya baik rapat kita pindahkan kesari kami spukul sepuluh pagi baik saya akan memberitahu semua angkota tim tentang perubatan dan walrapat terima kasih langgan rupa membawa laporan ke langgan bulan ini"
+        },
+        "pesanan-barang": {
+          "acuan": "halo saya ingin menanyakan pesanan barang nomor dua belas pesanan itu sudah dikirim kemarin sore melalui kurir apakah alamat pengirimannya sudah benar alamatnya gudang utama di jalan merdeka barang akan tiba besok pagi",
+          "keluaran": "halo sayang ini menanyakan pesanan barang nomor dua belas pesanan itu sudah dikirim kemarin sore melalui kuri apakah alamat peniriman ya sudah benar alamatnya gudang utama di dalam merdeka barang akan tina besok pagi"
+        },
+        "wawancara": {
+          "acuan": "silakan ceritakan kegiatan penelitian anda tahun ini tahun ini kami meneliti pengenalan suara untuk bahasa daerah apa tantangan terbesarnya tantangan terbesar adalah data suara yang masih sangat sedikit",
+          "keluaran": "si lakan cerita kan kegiatan peneliti ananda tafunini tafunini kami meneliti penyalang suara untuk bahasa sana era apa tantangan terbesarnya tantangan terbesar kan alah nata suara yang masih sanat semikit"
+        }
+      }
+    },
+    {
+      "kondisi": "telepon G.711 8 kHz",
+      "wer": 0.3211009174311927,
+      "cer": 0.08891928864569083,
+      "kata_acuan": 109,
+      "der": 0.019395421981478245,
+      "der_terlewat": 0.005940940066398742,
+      "der_salah_alarm": 0.013454481915079504,
+      "der_tertukar": 0.0,
+      "pembicara_terdeteksi": [
+        2,
+        2,
+        2
+      ],
+      "real_time_factor": 0.19399797376851674,
+      "teks": {
+        "rapat-jadwal": {
+          "acuan": "selamat pagi apakah barang sudah diterima di kantor sudah diterima tadi pagi nanti saya kirimkan kembali dokumennya baik rapat kita pindahkan ke hari kamis pukul sepuluh pagi baik saya akan memberi tahu semua anggota tim tentang perubahan jadwal rapat terima kasih jangan lupa membawa laporan keuangan bulan ini",
+          "keluaran": "selamat pagi apakah barang sudah diterima di kantor sudah diterima pagi pagi nanti saya kirimkan kembali dokumennya baik rapat kita pindahkan ke hari kami spukul sepuluh pagi baik saya akan memberitahu semua anggota timpentang perumahan yang berrapat terima kasih langgan lupa membawa laporan ke wangan bulan ini"
+        },
+        "pesanan-barang": {
+          "acuan": "halo saya ingin menanyakan pesanan barang nomor dua belas pesanan itu sudah dikirim kemarin sore melalui kurir apakah alamat pengirimannya sudah benar alamatnya gudang utama di jalan merdeka barang akan tiba besok pagi",
+          "keluaran": "halo sayang ini menanyakan pesanan barang nomor dua belas pesanan itu sudah dikirim kemarin soram lalu ikhuri apakah alamat penipimannya sudah benar alamatnya guna gutama di dalam merdeka barang akan tiba besok pagi"
+        },
+        "wawancara": {
+          "acuan": "silakan ceritakan kegiatan penelitian anda tahun ini tahun ini kami meneliti pengenalan suara untuk bahasa daerah apa tantangan terbesarnya tantangan terbesar adalah data suara yang masih sangat sedikit",
+          "keluaran": "silakan ceritakan kegiatan peneliti anda tahu nini tahu nini kami meneliti penyanyi suara untuk bahasa naira apa tantangan terbesar nia tantangan terbesar dengan alat nata suara yang masih senyap sedikit"
+        }
+      }
+    }
+  ]
+}

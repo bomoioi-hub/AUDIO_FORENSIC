@@ -115,3 +115,4 @@ code { color: var(--ink); font-size: .86em; }
 [tabindex='-1']:focus-visible { outline: 0; }
 .table .mono, .table .tabular { white-space: nowrap; }
 @media (max-width: 767px) { .steps li { min-width: 0; font-size: .8rem; } .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; } .tabs .nav-link { white-space: nowrap; } .table-responsive td { min-width: 6.5rem; } }
+[hidden] { display: none !important; }

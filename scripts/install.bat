@@ -68,7 +68,8 @@ for %%V in (3.12 3.13 3.14) do if not defined PY (
 )
 if not defined PY python -c "import sys; sys.exit(not (3,12) <= sys.version_info[:2] <= (3,14))" >nul 2>nul && set "PY=python"
 if not defined PY (
-  echo [GAGAL] Python 3.12, 3.13, atau 3.14 64-bit tidak ditemukan. Unduh dari https://www.python.org/downloads/windows/
+  echo [GAGAL] Python 3.12, 3.13, atau 3.14 64-bit tidak ditemukan. Python 3.15 belum didukung pustaka AI.
+  echo         Unduh Python 3.14 dari https://www.python.org/downloads/windows/
   goto :fail
 )
 %PY% --version

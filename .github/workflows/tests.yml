@@ -101,7 +101,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.14'
       - name: FFmpeg
         shell: cmd
         run: choco install ffmpeg -y --no-progress
@@ -122,8 +122,13 @@ jobs:
         shell: pwsh
         run: |
           Start-Process C:\xampp\mysql\bin\mysqld.exe -ArgumentList '--defaults-file=C:\xampp\mysql\bin\my.ini','--standalone' -WindowStyle Hidden
-          Start-Process C:\xampp\apache\bin\httpd.exe -WindowStyle Hidden
+          # Mesin GitHub menjalankan IIS pada port 80.
+          Stop-Service W3SVC, WAS -Force -ErrorAction SilentlyContinue
+          Get-NetTCPConnection -State Listen -LocalPort 80, 443 -ErrorAction SilentlyContinue | Format-Table LocalAddress, LocalPort, OwningProcess
+          cmd /c "C:\xampp\apache\bin\httpd.exe -t 2>&1"
+          Start-Process C:\xampp\apache\bin\httpd.exe -WindowStyle Hidden -RedirectStandardError httpd-stderr.txt
           Start-Sleep 8
+          Get-Content httpd-stderr.txt
           Get-Process mysqld, httpd
           curl.exe -s -o NUL -w "%{http_code} %{redirect_url}`n" http://localhost/AUDIO_FORENSIC/
       - name: start-system.bat lalu uji ujung ke ujung
