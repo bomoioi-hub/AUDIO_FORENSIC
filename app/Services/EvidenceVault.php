@@ -97,8 +97,8 @@ class EvidenceVault
     /** Daftarkan berkas yang sudah ada di folder kerja sebagai turunan dengan hash sendiri. */
     public function derive(Evidence $e, string $type, string $label, string $path, array $data = []): EvidenceDerivative
     {
-        $abs = Storage::path($path);
-        if (! str_starts_with($path, "work/{$e->uuid}/") || str_contains($path, '..') || ! is_file($abs)) {
+        // Periksa jalur sebelum menyentuh disk; is_file hanya dijalankan untuk jalur yang lolos.
+        if (! str_starts_with($path, "work/{$e->uuid}/") || str_contains($path, '..') || ! is_file($abs = Storage::path($path))) {
             throw new ActionError('Berkas turunan tidak ditemukan.');
         }
 

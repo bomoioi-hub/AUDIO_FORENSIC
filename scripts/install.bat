@@ -9,9 +9,9 @@ echo   Skrip ini aman dijalankan berulang. Tidak ada data atau pengaturan lama y
 echo.
 
 echo [1/7] Memeriksa PHP
-"%PHP%" -r "echo '      PHP '.PHP_VERSION.PHP_EOL; exit(PHP_VERSION_ID < 80200 ? 1 : 0);"
+"%PHP%" -r "echo '      PHP '.PHP_VERSION.PHP_EOL; exit(PHP_VERSION_ID < 80300 ? 1 : 0);"
 if errorlevel 1 (
-  echo [GAGAL] Diperlukan PHP 8.2 atau lebih baru.
+  echo [GAGAL] Diperlukan PHP 8.3 atau lebih baru. Pasang XAMPP 8.4 dari apachefriends.org.
   goto :fail
 )
 "%PHP%" scripts\php-extensions.php

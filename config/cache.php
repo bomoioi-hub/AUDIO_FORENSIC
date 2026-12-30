@@ -114,4 +114,7 @@ return [
 
     'prefix' => env('CACHE_PREFIX', Str::slug((string) env('APP_NAME', 'laravel')).'-cache-'),
 
+    // Cache hanya menyimpan array dan nilai skalar, tidak pernah objek PHP.
+    'serializable_classes' => false,
+
 ];

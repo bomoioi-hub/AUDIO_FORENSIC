@@ -21,8 +21,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { php: '8.2', db: 'mariadb:10.4' }
-          - { php: '8.4', db: 'mysql:8.4' }
+          - { php: '8.3', db: 'mariadb:10.4' }
+          - { php: '8.4', db: 'mariadb:10.11' }
+          - { php: '8.5', db: 'mysql:8.4' }
     services:
       db:
         image: ${{ matrix.db }}
@@ -66,7 +67,7 @@ jobs:
         run: AFAI_TEST_PYTHON="$(which python)" vendor/bin/phpunit
 
   windows:
-    name: Windows dengan XAMPP 8.2.12
+    name: Windows dengan XAMPP 8.4.29
     runs-on: windows-2022
     timeout-minutes: 60
     env:
@@ -77,15 +78,20 @@ jobs:
         id: xampp
         with:
           path: xampp-installer.exe
-          key: xampp-8.2.12-0
+          key: xampp-8.4.29-0
       - name: Unduh XAMPP
         if: steps.xampp.outputs.cache-hit != 'true'
         shell: bash
-        run: curl -fsSL --retry 4 -o xampp-installer.exe "https://downloads.sourceforge.net/project/xampp/XAMPP%20Windows/8.2.12/xampp-windows-x64-8.2.12-0-VS16-installer.exe"
+        run: curl -fsSL --retry 4 -o xampp-installer.exe "https://downloads.sourceforge.net/project/xampp/XAMPP%20Windows/8.4.29/xampp-windows-x64-8.4.29-0-VS17-installer.exe"
       - name: Pasang XAMPP
-        shell: cmd
+        shell: pwsh
         run: |
-          start /wait xampp-installer.exe --mode unattended --unattendedmodeui none --launchapps 0 --prefix C:\xampp
+          # MD5 yang diterbitkan SourceForge untuk berkas ini.
+          $md5 = (Get-FileHash xampp-installer.exe -Algorithm MD5).Hash
+          if ($md5 -ne 'C392D0EBF5E75116509E9752583C906C') { throw "Checksum XAMPP tidak cocok: $md5" }
+          $p = Start-Process .\xampp-installer.exe -ArgumentList '--mode','unattended','--unattendedmodeui','none','--launchapps','0','--prefix','C:\xampp' -Wait -PassThru
+          "Kode keluar pemasang: $($p.ExitCode)"
+          Get-ChildItem $env:TEMP -Filter '*installer*.log' | ForEach-Object { $_.FullName; Get-Content $_ -Tail 40 }
           C:\xampp\php\php.exe -v
           C:\xampp\php\php.exe -m
       - uses: actions/checkout@v4

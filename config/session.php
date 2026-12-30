@@ -214,4 +214,7 @@ return [
 
     'partitioned' => env('SESSION_PARTITIONED_COOKIE', false),
 
+    // JSON mencegah serangan deserialisasi objek PHP bila APP_KEY bocor.
+    'serialization' => 'json',
+
 ];

@@ -138,7 +138,7 @@ class InstallController extends Controller
 
     private function requirements(): array
     {
-        return [['label' => 'PHP 8.2 atau lebih baru', 'ok' => PHP_VERSION_ID >= 80200, 'value' => PHP_VERSION], ['label' => 'APP_KEY sudah dibuat', 'ok' => (bool) config('app.key'), 'value' => config('app.key') ? 'tersedia' : 'jalankan php artisan key:generate'],
+        return [['label' => 'PHP 8.3 atau lebih baru', 'ok' => PHP_VERSION_ID >= 80300, 'value' => PHP_VERSION], ['label' => 'APP_KEY sudah dibuat', 'ok' => (bool) config('app.key'), 'value' => config('app.key') ? 'tersedia' : 'jalankan php artisan key:generate'],
             ['label' => 'Token layanan internal', 'ok' => strlen(config('afai.service_token')) >= 32, 'value' => strlen(config('afai.service_token')) >= 32 ? 'tersedia' : 'jalankan scripts\\install.bat'], ['label' => 'Berkas .env dapat ditulis', 'ok' => is_writable(base_path('.env')), 'value' => '.env'],
             ['label' => 'Ukuran potongan unggahan', 'ok' => ini_parse_quantity(ini_get('upload_max_filesize')) >= config('afai.chunk_size') && ini_parse_quantity(ini_get('post_max_size')) > config('afai.chunk_size'), 'value' => ini_get('upload_max_filesize').' / '.ini_get('post_max_size').' (minimal 5M / 8M)']];
     }
