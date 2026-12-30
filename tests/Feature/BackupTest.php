@@ -19,13 +19,18 @@ class BackupTest extends TestCase
 
     protected function tearDown(): void
     {
+        $this->wipe();
+        parent::tearDown();
+    }
+
+    private function wipe(): void
+    {
         DB::statement('set foreign_key_checks=0');
         foreach (DB::select('show tables') as $t) {
             $n = array_values((array) $t)[0];
             $n === 'migrations' || DB::table($n)->truncate();
         }
         DB::statement('set foreign_key_checks=1');
-        parent::tearDown();
     }
 
     public function test_backup_and_restore_bring_back_database_and_evidence(): void
@@ -55,6 +60,29 @@ class BackupTest extends TestCase
         file_put_contents($p, 'x', FILE_APPEND);
         $this->expectException(ActionError::class);
         app(Backup::class)->restore($b->fresh());
+    }
+
+    /** Komputer lama hilang: hanya arsip yang tersisa, database baru masih kosong dari perkara. */
+    public function test_archive_from_another_computer_can_be_restored(): void
+    {
+        $this->makeRegistration();
+        $e = Evidence::sole();
+        $name = app(Backup::class)->create(true)->file_name;
+        $away = sys_get_temp_dir()."/$name";
+        rename(Storage::path("backups/$name"), $away);
+        $abs = Storage::path($e->file->stored_path);
+        chmod($abs, 0640);
+        unlink($abs);
+        $this->wipe();
+
+        $ask = 'Database saat ini akan diganti dengan isi arsip. Cadangan pengaman dibuat lebih dahulu. Ketik PULIHKAN untuk melanjutkan';
+        $this->artisan('afai:restore', ['arsip' => $away])->expectsQuestion($ask, 'tidak')->assertExitCode(1);
+        $this->assertDatabaseCount('evidences', 0);
+        $this->artisan('afai:restore', ['arsip' => $away])->expectsQuestion($ask, 'PULIHKAN')->assertExitCode(0);
+        $this->assertSame($e->file->sha256, hash_file('sha256', $abs));
+        $this->assertSame('Siti Contoh', Applicant::sole()->full_name);
+        $this->artisan('afai:restore', ['arsip' => base_path('composer.json')])->assertExitCode(1);
+        unlink($away);
     }
 
     public function test_encrypted_backup_needs_the_password(): void

@@ -118,32 +118,26 @@ jobs:
         shell: cmd
         working-directory: C:\xampp\htdocs\AUDIO_FORENSIC
         run: call scripts\install.bat
-      - name: Apache dan MySQL
+      # Satu langkah, karena GitHub menghentikan proses latar setiap kali sebuah langkah selesai.
+      - name: Apache, MySQL, start-system.bat, uji ujung ke ujung, check-system.bat, dan backup.bat
         shell: pwsh
+        working-directory: C:\xampp\htdocs\AUDIO_FORENSIC
         run: |
-          Start-Process C:\xampp\mysql\bin\mysqld.exe -ArgumentList '--defaults-file=C:\xampp\mysql\bin\my.ini','--standalone' -WindowStyle Hidden
           # Mesin GitHub menjalankan IIS pada port 80.
           Stop-Service W3SVC, WAS -Force -ErrorAction SilentlyContinue
-          Get-NetTCPConnection -State Listen -LocalPort 80, 443 -ErrorAction SilentlyContinue | Format-Table LocalAddress, LocalPort, OwningProcess
-          cmd /c "C:\xampp\apache\bin\httpd.exe -t 2>&1"
-          Start-Process C:\xampp\apache\bin\httpd.exe -WindowStyle Hidden -RedirectStandardError httpd-stderr.txt
+          Start-Process C:\xampp\mysql\bin\mysqld.exe -ArgumentList '--defaults-file=C:\xampp\mysql\bin\my.ini','--standalone' -WindowStyle Hidden
+          Start-Process C:\xampp\apache\bin\httpd.exe -WindowStyle Hidden
           Start-Sleep 8
-          Get-Content httpd-stderr.txt
-          Get-Process mysqld, httpd
-          curl.exe -s -o NUL -w "%{http_code} %{redirect_url}`n" http://localhost/AUDIO_FORENSIC/
-      - name: start-system.bat lalu uji ujung ke ujung
-        shell: cmd
-        working-directory: C:\xampp\htdocs\AUDIO_FORENSIC
-        run: |
-          call scripts\start-system.bat
-          ping -n 25 127.0.0.1 >nul
-          python-service\.venv\Scripts\python.exe tests\e2e\install_and_register.py http://localhost/AUDIO_FORENSIC --timeout 900
-      - name: check-system.bat dan backup.bat
-        shell: cmd
-        working-directory: C:\xampp\htdocs\AUDIO_FORENSIC
-        run: |
-          call scripts\check-system.bat
-          call scripts\backup.bat
+          function Jalankan($nama, [scriptblock]$perintah) {
+            Write-Host "== $nama"
+            & $perintah
+            if ($LASTEXITCODE -ne 0) { throw "$nama gagal dengan kode $LASTEXITCODE" }
+          }
+          Jalankan 'start-system.bat' { cmd /c scripts\start-system.bat }
+          Start-Sleep 15
+          Jalankan 'uji ujung ke ujung' { python-service\.venv\Scripts\python.exe tests\e2e\install_and_register.py http://localhost/AUDIO_FORENSIC --timeout 900 }
+          Jalankan 'check-system.bat' { cmd /c scripts\check-system.bat }
+          Jalankan 'backup.bat' { cmd /c scripts\backup.bat }
       - name: Catatan bila gagal
         if: failure()
         shell: pwsh

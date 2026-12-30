@@ -1,5 +1,6 @@
 <?php
 
+use App\Exceptions\ActionError;
 use App\Models\Evidence;
 use App\Models\User;
 use App\Services\Audit;
@@ -26,6 +27,26 @@ Artisan::command('afai:backup {--evidence : Sertakan barang bukti}', function (B
     $b = $backup->create($this->option('evidence') ? true : null);
     $this->info("Cadangan selesai: storage/app/private/backups/{$b->file_name}");
 })->purpose('Buat cadangan');
+
+Artisan::command('afai:restore {arsip : Lokasi berkas afai-….zip} {--force : Lewati pertanyaan konfirmasi}', function (Backup $backup) {
+    try {
+        $log = $backup->importArchive($this->argument('arsip'));
+        $this->info("Arsip {$log->file_name} utuh.");
+        if (! $this->option('force') && $this->ask('Database saat ini akan diganti dengan isi arsip. Cadangan pengaman dibuat lebih dahulu. Ketik PULIHKAN untuk melanjutkan') !== 'PULIHKAN') {
+            $this->warn('Dibatalkan. Tidak ada yang diubah.');
+
+            return 1;
+        }
+        $r = $backup->restore($log);
+    } catch (ActionError $e) {
+        $this->error($e->getMessage());
+
+        return 1;
+    }
+    $this->line(json_encode($r, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+
+    return $r['ok'] ? 0 : 1;
+})->purpose('Pulihkan arsip cadangan, termasuk arsip dari komputer lain');
 
 Artisan::command('afai:integrity', function (Backup $backup) {
     $r = $backup->integrity();

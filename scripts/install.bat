@@ -63,7 +63,7 @@ if errorlevel 1 goto :fail
 echo [4/7] Memeriksa Python
 if exist "%VENV%" goto :venv_ok
 set "PY="
-for %%V in (3.12 3.13 3.14) do if not defined PY (
+for %%V in (3.14 3.13 3.12) do if not defined PY (
   py -%%V -c "import sys" >nul 2>nul && set "PY=py -%%V"
 )
 if not defined PY python -c "import sys; sys.exit(not (3,12) <= sys.version_info[:2] <= (3,14))" >nul 2>nul && set "PY=python"

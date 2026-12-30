@@ -57,6 +57,29 @@ class Backup
         return $log;
     }
 
+    /** Daftarkan arsip dari komputer lain agar dapat diverifikasi dan dipulihkan di sini. Berkas sumber tidak diubah. */
+    public function importArchive(string $source): BackupLog
+    {
+        if (! is_file($source) || ! preg_match('/^afai-[0-9]{8}-[0-9]{6}-[a-z0-9]{6}\.zip$/', $name = basename($source))) {
+            throw new ActionError('Berkas tidak ditemukan atau bukan arsip cadangan aplikasi ini (afai-….zip).');
+        }
+        Storage::makeDirectory('backups');
+        $dst = Storage::path("backups/$name");
+        if (is_file($dst) ? hash_file('sha256', $source) !== hash_file('sha256', $dst) : ! copy($source, $dst)) {
+            throw new ActionError('Arsip lain dengan nama yang sama sudah ada di folder cadangan, atau folder tidak dapat ditulis.');
+        }
+        $log = BackupLog::where('file_name', $name)->whereIn('operation', ['backup', 'pengaman'])->first();
+        if ($log) {
+            return $log;
+        }
+        $log = new BackupLog(['operation' => 'backup', 'status' => 'berhasil', 'file_name' => $name, 'size' => filesize($dst), 'sha256' => hash_file('sha256', $dst), 'details' => ['asal' => 'impor']]);
+        $manifest = $this->verify($log); // arsip yang tidak utuh tidak didaftarkan
+        $log->fill(['includes_evidence' => $manifest['includes_evidence']])->save();
+        $this->audit->log('impor_cadangan', $log, after: ['berkas' => $name]);
+
+        return $log;
+    }
+
     /** Checksum arsip, lalu checksum setiap berkas di dalamnya. */
     public function verify(BackupLog $log): array
     {

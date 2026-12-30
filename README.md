@@ -1,59 +1,119 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Audio Forensic AI
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Intelligent Digital Audio Forensic Investigation System.** Aplikasi web untuk mendaftarkan rekaman, memeriksanya dengan bantuan AI, dan menerbitkan laporan yang dapat ditelusuri. Berjalan di komputer sendiri dengan XAMPP, tanpa API berbayar, dan tanpa mengirim rekaman ke layanan luar.
 
-## About Laravel
+![Pemeriksaan rekaman](docs/screenshots/pemeriksa-02-ikhtisar.png)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Ikhtisar
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Seseorang mengunggah rekaman setelah mengisi nama lengkap dan asal institusi. Aplikasi menghitung hash, menyimpan berkas asli tanpa diubah, membuat salinan kerja, lalu menjalankan transkripsi, pemisahan pembicara, dan pengukuran sinyal. Pemeriksa manusia mendengarkan, mengoreksi, dan menulis kesimpulan. Orang lain meninjaunya, dan pimpinan menerbitkan laporan PDF dengan QR verifikasi.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Pembagian itu disengaja. Aplikasi memberi hasil pengukuran dan petunjuk lokasi, bukan putusan. Aplikasi tidak pernah menyatakan rekaman asli atau palsu, dan tidak mengenali identitas orang dari suaranya.
 
-## Learning Laravel
+## Fitur
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Pendaftaran berlangsung tanpa akun dan tanpa NIP, NIK, atau KTP. Nama, institusi, audio, dan persetujuan diperiksa di server sehingga tahapnya tidak dapat dilompati lewat URL. Pemohon menerima nomor registrasi dan kode akses untuk memantau statusnya. Format yang diterima adalah MP3, WAV, M4A, AAC, OGG, OPUS, FLAC, AMR, 3GP, WMA, dan WebM.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Pemeriksaan otomatis meliputi transkripsi bertimestamp per segmen dan per kata, pemisahan pembicara, metadata, waveform, spektrogram, derau, clipping, senyap, dan indikasi diskontinuitas. Setiap hasil menyebut metode, parameter, model, dan keterbatasannya. Pemeriksa dapat mengoreksi transkripsi dengan riwayat revisi, mengatur label pembicara, memotong segmen, menerapkan filter pada salinan, menulis anotasi, menjalankan ulang analisis, dan mengekspor ke PDF, DOCX, XLSX, CSV, TXT, SRT, VTT, atau JSON.
 
-## Laravel Sponsors
+Pengelolaan perkara mencakup kasus, penugasan, chain of custody, audit log berantai hash, peninjauan berjenjang, laporan berversi, retensi, penahanan hukum, permintaan data pribadi, pemberitahuan, cadangan, dan pemulihan.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Arsitektur sistem
 
-### Premium Partners
+```mermaid
+flowchart LR
+    U[Peramban] --> L[Laravel di Apache]
+    L --> D[(MySQL atau MariaDB)]
+    L --> V[(Barang bukti<br>di luar folder publik)]
+    Q[Pekerja antrean] --> D
+    Q --> P[Layanan Python<br>127.0.0.1:8100]
+    P --> W[(Salinan kerja)]
+    Q --> F[FFmpeg dan FFprobe]
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Laravel memegang data, hak akses, dan barang bukti asli. Layanan Python hanya melihat salinan kerja dan hanya dapat dihubungi dari komputer yang sama. Rinciannya ada di [dokumen arsitektur](docs/architecture/README.md), dan alasan setiap pilihan ada di [DECISIONS.md](DECISIONS.md).
 
-## Contributing
+## Teknologi
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Sisi web memakai Laravel 13, PHP 8.3 ke atas, MySQL atau MariaDB, Bootstrap 5, wavesurfer.js, Chart.js, dan DataTables. Sisi analisis memakai Python 3.12 sampai 3.14, FastAPI, faster-whisper, sherpa-onnx, NumPy, SciPy, dan librosa. FFmpeg menangani konversi. Aset antarmuka sudah dibangun, sehingga Node.js tidak diperlukan untuk memasang.
 
-## Code of Conduct
+## Kebutuhan sistem
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Sasaran utamanya Windows 10 atau 11 64-bit dengan XAMPP 8.4.29, Python 3.14, dan FFmpeg. Memori 8 GB adalah batas bawah yang wajar, dan 16 GB lebih nyaman. Siapkan ruang disk beberapa gigabita untuk pustaka dan model, di luar ruang untuk rekaman. GPU tidak diperlukan. Pada empat inti CPU, pemeriksaan otomatis dengan model small memakan sekitar 0,2 sampai 0,4 kali durasi rekaman.
 
-## Security Vulnerabilities
+## Pemasangan
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Panduan lengkap dari komputer kosong ada di [docs/installation](docs/installation/README.md). Ringkasannya, setelah XAMPP, Python, FFmpeg, Composer, dan Git terpasang:
 
-## License
+```bat
+cd C:\xampp\htdocs
+git clone https://github.com/bomoioi-hub/AUDIO_FORENSIC.git audio-forensic-ai
+cd audio-forensic-ai
+scripts\install.bat
+scripts\start-system.bat
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Skrip pertama memasang pustaka dan mengunduh model sekitar 0,5 GB. Skrip kedua menyalakan layanan dan membuka panduan pemasangan di peramban.
+
+### Konfigurasi dan database
+
+Panduan di peramban membuat database, menjalankan migrasi, dan membuat akun Super Admin dengan kata sandi yang Anda tentukan sendiri. Tidak ada akun atau kata sandi bawaan. Nilai yang dapat diatur tersimpan di `.env`, yang tidak pernah masuk ke Git. Struktur 55 tabelnya dijelaskan di [docs/database](docs/database/README.md).
+
+### Model AI
+
+Model bawaan adalah faster-whisper small dan sherpa-onnx, keduanya tanpa token. Model yang lebih besar dapat dipilih di menu Pengaturan. Bila model AI tidak tersedia, analisis sinyal tetap berjalan dan bagian yang gagal dinyatakan apa adanya.
+
+## Menjalankan aplikasi
+
+Nyalakan Apache dan MySQL dari XAMPP, lalu jalankan `scripts\start-system.bat`. Skrip itu membuka tiga jendela, yaitu layanan AI, antrean, dan penjadwal, yang harus tetap terbuka selama aplikasi dipakai. Buka `http://localhost/audio-forensic-ai`. Jalankan `scripts\check-system.bat` bila ada yang tidak beres.
+
+## Registrasi dan peran
+
+Pemohon menekan **Mulai pemeriksaan audio** dan mengikuti empat tahap. Petugas masuk lewat **Login**. Peran yang tersedia adalah Super Admin, Admin, Pemeriksa Forensik, Reviewer, Pimpinan, dan Pemohon. Penyusun laporan tidak dapat meninjau atau menerbitkan laporannya sendiri. Langkah setiap peran ada di [buku manual pengguna](docs/user-manual/README.md) dan [buku manual administrator](docs/administrator-manual/README.md).
+
+## Tangkapan layar
+
+| Transkripsi | Indikasi pada rekaman yang disunting |
+| --- | --- |
+| ![Transkripsi](docs/screenshots/pemeriksa-06-transkripsi.png) | ![Indikasi](docs/screenshots/pemeriksa-40-disunting-indikasi-manipulasi.png) |
+
+| Pendaftaran | Laporan |
+| --- | --- |
+| ![Pendaftaran](docs/screenshots/pemohon-02-identitas.png) | ![Laporan](docs/screenshots/pemeriksa-42-laporan.png) |
+
+Semua data pada gambar bersifat fiktif dan suaranya sintetis.
+
+## API
+
+REST API untuk registrasi, status, barang bukti, dan hasil tersedia di `/api/v1`. Token dibuat di halaman Akun dan keamanan. Lihat [docs/api](docs/api/README.md).
+
+## Pengujian
+
+```bash
+vendor/bin/phpunit
+cd python-service && python -m pytest
+```
+
+PHPUnit memerlukan database `audio_forensic_ai_test` dan pytest memerlukan FFmpeg. GitHub Actions menjalankan keduanya di Linux dengan PHP 8.3, 8.4, dan 8.5 bersama MariaDB 10.4, MariaDB 10.11, dan MySQL 8.4, serta menguji pemasangan dan alur penuh di Windows dengan XAMPP 8.4.29. Hasil terakhir dicatat di [PROJECT_STATUS.md](PROJECT_STATUS.md), dan pengukuran ketepatan model di [docs/evaluation](docs/evaluation/README.md).
+
+## Keamanan dan privasi
+
+Barang bukti disimpan di luar folder publik dengan hash SHA-256 dan SHA-512. Kata sandi, kode akses, dan token hanya disimpan sebagai hash. Rekaman suara dapat memuat data pribadi, sehingga pengelola tetap bertanggung jawab atas dasar pemrosesan, masa simpan, dan permintaan pemilik data menurut Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi. Baca [SECURITY.md](SECURITY.md) sebelum membuka aplikasi ke jaringan.
+
+## Keterbatasan forensik
+
+Transkripsi dapat menulis kata yang salah tetapi terdengar masuk akal, terutama pada rekaman berderau, sehingga wajib diperiksa dengan mendengarkan. Tidak adanya indikasi bukan bukti keaslian. Dalam pengujian kami, penghapusan bagian pada latar yang seragam tidak terdeteksi sama sekali. Deteksi suara buatan AI belum tersedia karena belum ada model yang layak diandalkan di sini, dan aplikasi menyatakannya demikian. Ketepatan pada suara manusia, bahasa daerah, dan rekaman lapangan belum diukur. Lihat [metodologi forensik](docs/forensic-methodology/README.md).
+
+Aplikasi tidak memiliki sertifikasi atau akreditasi, dan pemakaiannya tidak dengan sendirinya membuat suatu laporan diterima sebagai alat bukti.
+
+## Pemecahan masalah
+
+Mulailah dengan `scripts\check-system.bat` atau menu Sistem. Masalah yang sering muncul beserta penyelesaiannya ada di bagian akhir [panduan instalasi](docs/installation/README.md).
+
+## Rencana pengembangan
+
+Pekerjaan berikutnya yang paling bernilai adalah mengukur ketepatan dengan suara manusia berbahasa Indonesia, menguji GPU, dan mengevaluasi model deteksi suara sintetis. Daftarnya ada di [TASKS.md](TASKS.md).
+
+## Lisensi dan kontribusi
+
+Kode berlisensi [MIT](LICENSE). Lisensi setiap model AI dan pustaka dijelaskan di [docs/licenses.md](docs/licenses.md), termasuk model WeSpeaker yang mewajibkan atribusi menurut CC BY 4.0. Cara ikut mengembangkan ada di [CONTRIBUTING.md](CONTRIBUTING.md).
