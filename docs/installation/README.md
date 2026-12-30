@@ -33,7 +33,7 @@ Node.js tidak diperlukan. Berkas antarmuka yang sudah jadi disertakan di `public
 
    ```bat
    cd /d C:\xampp\htdocs
-   git clone -b claude/audio-forensic-ai https://github.com/bomoioi-hub/AUDIO_FORENSIC.git
+   git clone https://github.com/bomoioi-hub/AUDIO_FORENSIC.git
    cd AUDIO_FORENSIC
    ```
 
