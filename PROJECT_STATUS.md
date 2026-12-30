@@ -19,7 +19,7 @@ Seluruh bagian dalam spesifikasi sudah dibuat dan berjalan, kecuali deteksi suar
 | Audit dependensi | Satu temuan pada Pillow yang tidak dapat dijangkau dari aplikasi, lihat [SECURITY.md](SECURITY.md) |
 | Evaluasi model | Lihat [docs/evaluation](docs/evaluation/README.md) |
 
-Pengujian Windows dengan XAMPP 8.4.29 berjalan di [GitHub Actions](https://github.com/bomoioi-hub/AUDIO_FORENSIC/actions).
+Pengujian Windows dengan XAMPP 8.4.29 dan Python 3.14.11 [lulus di GitHub Actions](https://github.com/bomoioi-hub/AUDIO_FORENSIC/actions/runs/52741538564). Yang dijalankan adalah `install.bat`, `start-system.bat`, panduan pemasangan, pendaftaran MP3, seluruh tahap AI, ekspor transkripsi, `check-system.bat`, dan `backup.bat`.
 
 ## Yang belum diuji
 
