@@ -29,7 +29,7 @@ Node.js tidak diperlukan. Berkas antarmuka yang sudah jadi disertakan di `public
 
 4. **FFmpeg.** Dari halaman unduhan resmi, ikuti tautan build untuk Windows, unduh arsip "release essentials", lalu ekstrak sampai berkas `C:\ffmpeg\bin\ffmpeg.exe` ada. Skrip instalasi mencari lokasi itu secara otomatis, jadi PATH tidak wajib diubah. Bila Anda ingin menambahkannya, buka Start, cari "Edit the system environment variables", pilih Environment Variables, lalu tambahkan `C:\ffmpeg\bin` ke Path.
 
-5. **Kode aplikasi.** Buka Command Prompt dan jalankan perintah berikut. Selama kode belum digabungkan ke cabang utama, sebutkan cabangnya seperti pada contoh.
+5. **Kode aplikasi.** Buka Command Prompt dan jalankan perintah berikut.
 
    ```bat
    cd /d C:\xampp\htdocs
