@@ -6,6 +6,7 @@ use App\Exceptions\InvalidAudio;
 use App\Models\CaseAssignment;
 use App\Models\CustodyLog;
 use App\Models\ForensicCase;
+use App\Models\InstitutionSetting;
 use App\Models\User;
 use App\Services\AnalysisPipeline;
 use App\Services\Audit;
@@ -146,7 +147,7 @@ class CaseController extends Controller
             throw ValidationException::withMessages(['audio' => $e->getMessage()]);
         }
         $ev = DB::transaction(function () use ($case, $u, $vault, $r) {
-            $ev = $vault->store($case, $u, $r->user()->name, $r->user()->institution?->name ?? \App\Models\InstitutionSetting::current()->name, $r->only('source', 'description'));
+            $ev = $vault->store($case, $u, $r->user()->name, $r->user()->institution?->name ?? InstitutionSetting::current()->name, $r->only('source', 'description'));
             $this->audit->log('upload_audio', $ev);
 
             return $ev;

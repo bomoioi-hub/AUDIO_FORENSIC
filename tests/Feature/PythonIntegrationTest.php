@@ -4,14 +4,15 @@ namespace Tests\Feature;
 
 use App\Models\AnalysisJob;
 use App\Models\Evidence;
-use App\Models\ModelEvaluation;
 use App\Models\Speaker;
 use App\Services\AnalysisPipeline;
 use App\Services\EvidenceVault;
+use App\Services\Exporter;
 use App\Services\Settings;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\Group;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 use Symfony\Component\Process\Process;
 use Tests\TestCase;
 
@@ -101,9 +102,9 @@ class PythonIntegrationTest extends TestCase
             $this->assertSame($d->sha256, hash_file('sha256', Storage::path($d->stored_path)));
         }
 
-        foreach (array_keys(\App\Services\Exporter::FORMATS) as $f) {
+        foreach (array_keys(Exporter::FORMATS) as $f) {
             $r = $this->get(route('evidence.export', [$e, $f]))->assertOk();
-            $this->assertNotSame('', $r->baseResponse instanceof \Symfony\Component\HttpFoundation\StreamedResponse ? $r->streamedContent() : ($r->getContent() ?: 'berkas'), $f);
+            $this->assertNotSame('', $r->baseResponse instanceof StreamedResponse ? $r->streamedContent() : ($r->getContent() ?: 'berkas'), $f);
         }
         foreach (['ringkasan', 'kronologi', 'topik', 'pembicara', 'teknis', 'draf'] as $t) {
             $this->postJson(route('exam.assistant', $e), ['task' => $t])->assertOk()->assertJsonStructure(['items']);

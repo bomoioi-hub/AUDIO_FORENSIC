@@ -1,0 +1,10 @@
+# Hanya folder public/ yang boleh dilayani web server. Berkas ini melindungi .env, storage/, dan kode sumber
+# ketika seluruh proyek diletakkan di C:\xampp\htdocs, sekaligus membuat alamat http://localhost/NAMA_FOLDER/ berfungsi.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^public/ - [L]
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>

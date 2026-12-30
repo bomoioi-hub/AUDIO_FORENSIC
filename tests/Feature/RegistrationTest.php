@@ -8,6 +8,7 @@ use App\Models\ForensicCase;
 use App\Models\Registration;
 use App\Models\RegistrationAccessToken;
 use App\Services\RegistrationService;
+use App\Services\Settings;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
@@ -159,7 +160,7 @@ class RegistrationTest extends TestCase
 
     public function test_registration_can_be_closed(): void
     {
-        app(\App\Services\Settings::class)->put(['registration_open' => '0']);
+        app(Settings::class)->put(['registration_open' => '0']);
         $this->post('/registrasi', $this->form())->assertForbidden();
         $this->postJson('/api/v1/registrations', $this->form())->assertForbidden();
     }

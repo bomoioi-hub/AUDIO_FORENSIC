@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Exceptions\ActionError;
 use App\Models\Evidence;
 use App\Models\InstitutionSetting;
 use App\Models\Report;
@@ -14,7 +15,6 @@ use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use PhpOffice\PhpWord\IOFactory;
 use PhpOffice\PhpWord\PhpWord;
 use PhpOffice\PhpWord\Settings as WordSettings;
-use App\Exceptions\ActionError;
 
 class Exporter
 {

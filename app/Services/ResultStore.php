@@ -4,7 +4,6 @@ namespace App\Services;
 
 use App\Models\AnalysisJob;
 use App\Models\AnalysisResult;
-use App\Models\Evidence;
 use App\Models\ManipulationFinding;
 use App\Models\Speaker;
 use App\Models\Transcription;

@@ -3,14 +3,18 @@
 namespace Tests\Feature;
 
 use App\Exceptions\ActionError;
+use App\Exceptions\AiServiceError;
+use App\Jobs\AdvanceAnalysis;
 use App\Models\AnalysisJob;
 use App\Models\AuditLog;
 use App\Models\CustodyLog;
 use App\Models\Evidence;
+use App\Services\AiClient;
 use App\Services\AnalysisPipeline;
 use App\Services\Audit;
 use App\Services\EvidenceVault;
 use App\Services\Settings;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
@@ -98,7 +102,7 @@ class EvidenceTest extends TestCase
     {
         $this->evidence();
         $job = AnalysisJob::sole();
-        (new \App\Jobs\AdvanceAnalysis($job->id))->failed(new \RuntimeException('worker berhenti'));
+        (new AdvanceAnalysis($job->id))->failed(new \RuntimeException('worker berhenti'));
         $this->assertSame('failed', $job->refresh()->status);
     }
 
@@ -157,7 +161,7 @@ class EvidenceTest extends TestCase
             try {
                 DB::table($t)->where('id', $id)->delete();
                 $this->fail("$t terhapus.");
-            } catch (\Illuminate\Database\QueryException) {
+            } catch (QueryException) {
                 $this->assertDatabaseHas($t, ['id' => $id]);
             }
         }
@@ -178,9 +182,9 @@ class EvidenceTest extends TestCase
         Http::fake();
         config(['afai.service_url' => 'http://contoh.org:8100']);
         try {
-            app(\App\Services\AiClient::class)->health();
+            app(AiClient::class)->health();
             $this->fail('Alamat luar seharusnya ditolak.');
-        } catch (\App\Exceptions\AiServiceError $x) {
+        } catch (AiServiceError $x) {
             $this->assertSame('invalid_url', $x->errorCode);
         }
         Http::assertNothingSent();

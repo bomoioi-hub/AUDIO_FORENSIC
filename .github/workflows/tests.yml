@@ -1,0 +1,137 @@
+name: Pengujian
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    name: PHP ${{ matrix.php }} dan ${{ matrix.db }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { php: '8.2', db: 'mariadb:10.4' }
+          - { php: '8.4', db: 'mysql:8.4' }
+    services:
+      db:
+        image: ${{ matrix.db }}
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: audio_forensic_ai_test
+        ports: ['3306:3306']
+        options: --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot" --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      DB_PASSWORD: root
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: gd, intl, zip, pdo_mysql, mbstring, fileinfo
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: python-service/requirements.txt
+      - name: FFmpeg
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - uses: actions/cache@v4
+        with:
+          path: python-service/models
+          key: models-small-1
+      - name: Pustaka
+        run: |
+          composer install --no-interaction --no-progress
+          python -m pip install -q -r python-service/requirements.txt
+          (cd python-service && python download_models.py --whisper small)
+          php artisan afai:prepare
+          sed -i 's/^DB_PASSWORD=.*/DB_PASSWORD=root/' .env
+      - name: Audit dependensi
+        run: composer audit --no-dev
+      - name: Uji layanan Python
+        working-directory: python-service
+        run: python -m pytest -q
+      - name: Uji Laravel beserta layanan Python
+        run: AFAI_TEST_PYTHON="$(which python)" vendor/bin/phpunit
+
+  windows:
+    name: Windows dengan XAMPP 8.2.12
+    runs-on: windows-2022
+    timeout-minutes: 60
+    env:
+      AFAI_YES: '1'
+      AFAI_PHP: C:\xampp\php\php.exe
+    steps:
+      - uses: actions/cache@v4
+        id: xampp
+        with:
+          path: xampp-installer.exe
+          key: xampp-8.2.12-0
+      - name: Unduh XAMPP
+        if: steps.xampp.outputs.cache-hit != 'true'
+        shell: bash
+        run: curl -fsSL --retry 4 -o xampp-installer.exe "https://downloads.sourceforge.net/project/xampp/XAMPP%20Windows/8.2.12/xampp-windows-x64-8.2.12-0-VS16-installer.exe"
+      - name: Pasang XAMPP
+        shell: cmd
+        run: |
+          start /wait xampp-installer.exe --mode unattended --unattendedmodeui none --launchapps 0 --prefix C:\xampp
+          C:\xampp\php\php.exe -v
+          C:\xampp\php\php.exe -m
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: FFmpeg
+        shell: cmd
+        run: choco install ffmpeg -y --no-progress
+      - name: Letakkan proyek di htdocs
+        shell: cmd
+        run: |
+          robocopy "%GITHUB_WORKSPACE%" C:\xampp\htdocs\AUDIO_FORENSIC /E /XD .git /XF xampp-installer.exe /NFL /NDL /NJH /NJS
+          exit /b 0
+      - uses: actions/cache@v4
+        with:
+          path: C:\xampp\htdocs\AUDIO_FORENSIC\python-service\models
+          key: models-small-win-1
+      - name: scripts\install.bat
+        shell: cmd
+        working-directory: C:\xampp\htdocs\AUDIO_FORENSIC
+        run: call scripts\install.bat
+      - name: Apache dan MySQL
+        shell: pwsh
+        run: |
+          Start-Process C:\xampp\mysql\bin\mysqld.exe -ArgumentList '--defaults-file=C:\xampp\mysql\bin\my.ini','--standalone' -WindowStyle Hidden
+          Start-Process C:\xampp\apache\bin\httpd.exe -WindowStyle Hidden
+          Start-Sleep 8
+          Get-Process mysqld, httpd
+          curl.exe -s -o NUL -w "%{http_code} %{redirect_url}`n" http://localhost/AUDIO_FORENSIC/
+      - name: start-system.bat lalu uji ujung ke ujung
+        shell: cmd
+        working-directory: C:\xampp\htdocs\AUDIO_FORENSIC
+        run: |
+          call scripts\start-system.bat
+          ping -n 25 127.0.0.1 >nul
+          python-service\.venv\Scripts\python.exe tests\e2e\install_and_register.py http://localhost/AUDIO_FORENSIC --timeout 900
+      - name: check-system.bat dan backup.bat
+        shell: cmd
+        working-directory: C:\xampp\htdocs\AUDIO_FORENSIC
+        run: |
+          call scripts\check-system.bat
+          call scripts\backup.bat
+      - name: Catatan bila gagal
+        if: failure()
+        shell: pwsh
+        run: |
+          Get-Content C:\xampp\apache\logs\error.log -Tail 40 -ErrorAction SilentlyContinue
+          Get-ChildItem C:\xampp\htdocs\AUDIO_FORENSIC\storage\logs\*.log -ErrorAction SilentlyContinue | ForEach-Object { Get-Content $_ | Select-String 'ERROR' | Select-Object -Last 10 }

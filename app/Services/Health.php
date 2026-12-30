@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\ServiceHealthLog;
+use App\Support\Format;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -71,7 +72,7 @@ class Health
             Storage::delete('health.tmp');
             $free = disk_free_space(Storage::path(''));
 
-            return [! $ok ? 'down' : ($free < 2 * 1024 ** 3 ? 'degraded' : 'ok'), 'Ruang kosong '.\App\Support\Format::bytes($free)];
+            return [! $ok ? 'down' : ($free < 2 * 1024 ** 3 ? 'degraded' : 'ok'), 'Ruang kosong '.Format::bytes($free)];
         });
     }
 

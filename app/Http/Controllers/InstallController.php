@@ -81,6 +81,7 @@ class InstallController extends Controller
                 $settings->put($r->validate(array_map(fn ($f) => $f[4], $this->fields())));
                 // Ditulis terakhir: kunci installer hanya dipasang bila Super Admin benar-benar ada.
                 abort_unless(User::withRole('super_admin')->exists(), 409, 'Super Admin belum dibuat.');
+                EnvFile::set(['APP_URL' => $r->root()]); // dipakai untuk tautan di QR dan notifikasi
                 file_put_contents(config('afai.installed_file'), json_encode(['installed_at' => now()->toIso8601String(), 'version' => config('afai.version')]));
                 $audit->log('instalasi_selesai', actor: 'Installer');
                 $r->session()->forget('install_step');
