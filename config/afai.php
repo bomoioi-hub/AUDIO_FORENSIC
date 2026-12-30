@@ -11,7 +11,7 @@ return [
     'mysql' => env('AFAI_MYSQL', 'mysql'),
     'mysqldump' => env('AFAI_MYSQLDUMP', 'mysqldump'),
     'backup_password' => env('AFAI_BACKUP_PASSWORD'),
-    'installed_file' => env('AFAI_INSTALLED_FILE', storage_path('app/installed.json')),
+    'installed_file' => env('AFAI_INSTALLED_FILE') ?: storage_path('app/installed.json'),
 
     'chunk_size' => 5 * 1024 * 1024,
 

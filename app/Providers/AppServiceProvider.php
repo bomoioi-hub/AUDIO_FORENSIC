@@ -27,7 +27,7 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->app->singleton(Settings::class);
         $this->app->scoped('afai.shared', fn ($app) => ['setting' => $app->make(Settings::class),
-            'institution' => rescue(fn () => InstitutionSetting::current(), new InstitutionSetting(['name' => 'Instansi Pemeriksa']), false)]);
+            'institution' => rescue(fn () => InstitutionSetting::current(), fn () => (new InstitutionSetting)->forceFill(['name' => 'Instansi Pemeriksa']), false)]);
     }
 
     public function boot(): void

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\Numbering;
 use Illuminate\Support\Facades\DB;
 use LogicException;
 
@@ -20,6 +21,8 @@ trait AppendOnly
     public static function record(array $data): static
     {
         return DB::transaction(function () use ($data) {
+            // Satu penulis pada satu waktu per rantai, sehingga dua baris tidak pernah menunjuk pendahulu yang sama.
+            Numbering::lock((new static)->getTable() === 'audit_logs' ? 'R-AUDIT' : 'R-CUSTODY');
             $m = new static($data);
             if (in_array(HasPublicId::class, class_uses_recursive(static::class), true)) {
                 $m->uuid ??= (string) str()->uuid();

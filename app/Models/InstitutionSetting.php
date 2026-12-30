@@ -10,6 +10,6 @@ class InstitutionSetting extends Model
 
     public static function current(): self
     {
-        return self::first() ?? new self(['name' => 'Instansi Pemeriksa']);
+        return self::first() ?? (new self)->forceFill(['name' => 'Instansi Pemeriksa']);
     }
 }

@@ -111,3 +111,7 @@ code { color: var(--ink); font-size: .86em; }
 .dropdown-menu { --bs-dropdown-link-active-bg: #0f6b6e; }
 @media print { .side, .bar, .topbar, .foot, .btn { display: none !important; } .shell { display: block; } }
 .js .js-hide { position: absolute; width: 1px; height: 1px; opacity: 0; } html:not(.js) .js-only { display: none !important; } .drop { position: relative; }
+
+[tabindex='-1']:focus-visible { outline: 0; }
+.table .mono, .table .tabular { white-space: nowrap; }
+@media (max-width: 767px) { .steps li { min-width: 0; font-size: .8rem; } .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; } .tabs .nav-link { white-space: nowrap; } .table-responsive td { min-width: 6.5rem; } }
