@@ -21,9 +21,8 @@ trait AppendOnly
     {
         return DB::transaction(function () use ($data) {
             $m = new static($data);
-            $m->uuid ??= in_array(HasPublicId::class, class_uses_recursive(static::class), true) ? (string) str()->uuid() : null;
-            if ($m->uuid === null) {
-                unset($m->uuid);
+            if (in_array(HasPublicId::class, class_uses_recursive(static::class), true)) {
+                $m->uuid ??= (string) str()->uuid();
             }
             $m->{$m->chainTime()} ??= now()->startOfSecond();
             $m->previous_hash = static::query()->lockForUpdate()->latest('id')->value('row_hash');
@@ -50,9 +49,16 @@ trait AppendOnly
 
     private static function canonical(array $v): string
     {
-        array_walk_recursive($v, fn (&$x) => $x = $x === null ? null : (string) $x);
+        // MySQL 8 menyusun ulang kunci JSON, jadi urutan kunci tidak boleh memengaruhi hash.
+        $sort = function (array $a) use (&$sort): array {
+            if (! array_is_list($a)) {
+                ksort($a, SORT_STRING);
+            }
 
-        return json_encode($v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            return array_map(fn ($x) => is_array($x) ? $sort($x) : ($x === null ? null : (string) $x), $a);
+        };
+
+        return json_encode($sort($v), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     }
 
     /** @return array{valid: bool, checked: int, broken_id: ?int} */
