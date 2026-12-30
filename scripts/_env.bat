@@ -11,5 +11,7 @@ if not defined PHP (
   echo [GAGAL] PHP tidak ditemukan. Pasang XAMPP dengan PHP 8.3 atau lebih baru, atau isi AFAI_PHP dengan lokasi php.exe.
   exit /b 1
 )
+rem Composer memanggil "php" lewat PATH. Dahulukan PHP yang dipilih agar versi dan ekstensinya sama.
+for %%I in ("%PHP%") do set "PATH=%%~dpI;%PATH%"
 set "VENV=python-service\.venv\Scripts\python.exe"
 exit /b 0
