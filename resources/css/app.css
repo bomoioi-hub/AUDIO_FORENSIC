@@ -36,7 +36,9 @@ code { color: var(--ink); font-size: .86em; }
 .btn-outline-primary { --bs-btn-color: var(--accent-strong); --bs-btn-border-color: var(--accent); --bs-btn-hover-bg: #0f6b6e; --bs-btn-hover-border-color: #0f6b6e; --bs-btn-active-bg: #0a5356; }
 .btn-quiet { --bs-btn-color: var(--ink); --bs-btn-border-color: var(--line); --bs-btn-bg: var(--surface); --bs-btn-hover-bg: var(--surface-2); --bs-btn-hover-border-color: var(--muted); --bs-btn-hover-color: var(--ink); --bs-btn-active-bg: var(--accent-soft); --bs-btn-active-color: var(--ink); --bs-btn-active-border-color: var(--accent); }
 .form-control, .form-select { background-color: var(--surface); } .form-check-input:checked { background-color: #0f6b6e; border-color: #0f6b6e; }
-.form-control:focus, .form-select:focus, .form-check-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+.form-control:focus, .form-select:focus, .form-check-input:focus { background-color: var(--surface); border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+.form-check-input:checked { background-color: var(--accent); }
+.btn-link { --bs-btn-color: rgb(var(--bs-link-color-rgb)); --bs-btn-hover-color: rgb(var(--bs-link-hover-color-rgb)); }
 .form-label { font-weight: 500; margin-bottom: .3rem; } .form-text { color: var(--muted); }
 .req::after { content: ' (wajib)'; font-weight: 400; color: var(--muted); font-size: .84em; }
 
@@ -88,7 +90,7 @@ code { color: var(--ink); font-size: .86em; }
 .code-once { font-family: var(--bs-font-monospace); font-size: 1.35rem; letter-spacing: .04em; user-select: all; overflow-wrap: anywhere; }
 
 /* Dasbor */
-.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; margin-bottom: 1.1rem; overflow: hidden; } .figures > div { padding: .9rem 1.1rem; box-shadow: 1px 1px 0 var(--line); } .figures b { display: block; font-size: 1.5rem; font-weight: 600; line-height: 1.2; } .figures span { color: var(--muted); font-size: .85rem; }
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(150px, 22%), 1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; margin-bottom: 1.1rem; overflow: hidden; } .figures > div { padding: .9rem 1.1rem; box-shadow: 1px 1px 0 var(--line); } .figures b { display: block; font-size: 1.5rem; font-weight: 600; line-height: 1.2; } .figures span { color: var(--muted); font-size: .85rem; }
 .chart { position: relative; height: 240px; } .chart-data summary { color: var(--muted); font-size: .84rem; margin-top: .5rem; }
 
 /* Ruang pemeriksaan */

@@ -42,7 +42,7 @@
     "isDynamicEntry": true
   },
   "resources/css/app.css": {
-    "file": "assets/app-CIcbGGJv.css",
+    "file": "assets/app-zeiGzI8G.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -73,7 +73,7 @@
     ]
   },
   "resources/js/exam.js": {
-    "file": "assets/exam-BIV8JWFP.js",
+    "file": "assets/exam-C2ZQJ0iU.js",
     "name": "exam",
     "src": "resources/js/exam.js",
     "isEntry": true,

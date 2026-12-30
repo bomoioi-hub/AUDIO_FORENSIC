@@ -20,7 +20,7 @@ class Pdf
         try {
             foreach ($parts as $p) {
                 $files[] = $f = tempnam($dir, 'pdf');
-                file_put_contents($f, DomPdf::setOption(['isRemoteEnabled' => false, 'isPhpEnabled' => false, 'defaultFont' => 'DejaVu Sans', 'dpi' => 110, 'chroot' => [storage_path('app/private'), public_path()]])
+                file_put_contents($f, DomPdf::setOption(['isRemoteEnabled' => false, 'isPhpEnabled' => false, 'isFontSubsettingEnabled' => true, 'defaultFont' => 'DejaVu Sans', 'dpi' => 110, 'chroot' => [storage_path('app/private'), public_path()]])
                     ->loadHTML($p['html'])->setPaper('a4', ($p['landscape'] ?? false) ? 'landscape' : 'portrait')->output());
             }
 

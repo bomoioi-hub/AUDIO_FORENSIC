@@ -157,6 +157,7 @@ if (ed) {
             $('[data-edited]', n).hidden = !d.is_edited;
             filter();
             $('#validated')?.replaceChildren(el('span', { class: 'tag t-warning' }, 'Perlu divalidasi ulang'));
+            if ($('#validate-form')) $('#validate-form').hidden = false;
             Modal.getInstance(ed).hide();
         } catch (x) { $('.text-danger', form).textContent = x.message; }
     });
