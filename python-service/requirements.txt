@@ -1,0 +1,14 @@
+# Diuji pada Python 3.12 (3.11 juga didukung). Lihat docs/installation.
+fastapi==0.170.4
+uvicorn==0.58.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+numpy==2.5.5
+scipy==1.18.1
+soundfile==0.14.0
+librosa==1.0.1
+matplotlib==3.11.2
+faster-whisper==1.2.1
+sherpa-onnx==2.0.4
+httpx==0.29.0
+pytest==9.2.0

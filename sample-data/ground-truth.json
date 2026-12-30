@@ -1,0 +1,188 @@
+{
+  "rapat-jadwal.mp3": {
+    "segments": [
+      {
+        "start": 0.8,
+        "end": 4.949,
+        "speaker": "A",
+        "text": "Selamat pagi, apakah barang sudah diterima di kantor?"
+      },
+      {
+        "start": 5.738,
+        "end": 11.265,
+        "speaker": "B",
+        "text": "Sudah diterima tadi pagi. Nanti saya kirimkan kembali dokumennya."
+      },
+      {
+        "start": 12.285,
+        "end": 17.194,
+        "speaker": "A",
+        "text": "Baik. Rapat kita pindahkan ke hari Kamis pukul sepuluh pagi."
+      },
+      {
+        "start": 18.128,
+        "end": 24.216,
+        "speaker": "B",
+        "text": "Baik, saya akan memberi tahu semua anggota tim tentang perubahan jadwal rapat."
+      },
+      {
+        "start": 25.101,
+        "end": 29.814,
+        "speaker": "A",
+        "text": "Terima kasih. Jangan lupa membawa laporan keuangan bulan ini."
+      }
+    ],
+    "edits": []
+  },
+  "pesanan-barang.mp3": {
+    "segments": [
+      {
+        "start": 0.8,
+        "end": 5.362,
+        "speaker": "B",
+        "text": "Halo, saya ingin menanyakan pesanan barang nomor dua belas."
+      },
+      {
+        "start": 6.077,
+        "end": 10.031,
+        "speaker": "A",
+        "text": "Pesanan itu sudah dikirim kemarin sore melalui kurir."
+      },
+      {
+        "start": 11.088,
+        "end": 14.133,
+        "speaker": "B",
+        "text": "Apakah alamat pengirimannya sudah benar?"
+      },
+      {
+        "start": 15.102,
+        "end": 20.502,
+        "speaker": "A",
+        "text": "Alamatnya gudang utama di jalan Merdeka. Barang akan tiba besok pagi."
+      }
+    ],
+    "edits": []
+  },
+  "wawancara.mp3": {
+    "segments": [
+      {
+        "start": 0.8,
+        "end": 4.819,
+        "speaker": "A",
+        "text": "Silakan ceritakan kegiatan penelitian Anda tahun ini."
+      },
+      {
+        "start": 5.742,
+        "end": 10.139,
+        "speaker": "B",
+        "text": "Tahun ini kami meneliti pengenalan suara untuk bahasa daerah."
+      },
+      {
+        "start": 11.081,
+        "end": 12.991,
+        "speaker": "A",
+        "text": "Apa tantangan terbesarnya?"
+      },
+      {
+        "start": 13.768,
+        "end": 18.316,
+        "speaker": "B",
+        "text": "Tantangan terbesar adalah data suara yang masih sangat sedikit."
+      }
+    ],
+    "edits": []
+  },
+  "pesanan-barang-m4a.m4a": {
+    "segments": [
+      {
+        "start": 0.8,
+        "end": 5.362,
+        "speaker": "B",
+        "text": "Halo, saya ingin menanyakan pesanan barang nomor dua belas."
+      },
+      {
+        "start": 6.077,
+        "end": 10.031,
+        "speaker": "A",
+        "text": "Pesanan itu sudah dikirim kemarin sore melalui kurir."
+      },
+      {
+        "start": 11.088,
+        "end": 14.133,
+        "speaker": "B",
+        "text": "Apakah alamat pengirimannya sudah benar?"
+      },
+      {
+        "start": 15.102,
+        "end": 20.502,
+        "speaker": "A",
+        "text": "Alamatnya gudang utama di jalan Merdeka. Barang akan tiba besok pagi."
+      }
+    ],
+    "edits": []
+  },
+  "wawancara-opus.opus": {
+    "segments": [
+      {
+        "start": 0.8,
+        "end": 4.819,
+        "speaker": "A",
+        "text": "Silakan ceritakan kegiatan penelitian Anda tahun ini."
+      },
+      {
+        "start": 5.742,
+        "end": 10.139,
+        "speaker": "B",
+        "text": "Tahun ini kami meneliti pengenalan suara untuk bahasa daerah."
+      },
+      {
+        "start": 11.081,
+        "end": 12.991,
+        "speaker": "A",
+        "text": "Apa tantangan terbesarnya?"
+      },
+      {
+        "start": 13.768,
+        "end": 18.316,
+        "speaker": "B",
+        "text": "Tantangan terbesar adalah data suara yang masih sangat sedikit."
+      }
+    ],
+    "edits": []
+  },
+  "rapat-disunting.wav": {
+    "segments": [],
+    "edits": [
+      {
+        "part": "asli",
+        "start": 0.0,
+        "end": 11.615
+      },
+      {
+        "part": "sisipan ruangan lain",
+        "start": 11.615,
+        "end": 16.535
+      },
+      {
+        "part": "asli",
+        "start": 16.535,
+        "end": 22.535
+      },
+      {
+        "part": "nol digital",
+        "start": 22.535,
+        "end": 22.935
+      },
+      {
+        "part": "pengulangan awal",
+        "start": 22.935,
+        "end": 27.684
+      },
+      {
+        "part": "clipping",
+        "start": 27.684,
+        "end": 31.684
+      }
+    ]
+  }
+}
