@@ -1,4 +1,4 @@
-# Diuji pada Python 3.12 (3.11 juga didukung). Lihat docs/installation.
+# Diuji pada Python 3.12 (3.13 dan 3.14 memiliki paket biner untuk Windows; 3.11 tidak didukung). Lihat docs/installation.
 fastapi==0.170.4
 uvicorn==0.58.0
 pydantic==2.14.4

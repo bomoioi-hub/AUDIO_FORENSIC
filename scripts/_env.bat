@@ -8,7 +8,7 @@ if not defined PHP if exist "%~dp0..\..\..\php\php.exe" set "PHP=%~dp0..\..\..\p
 if not defined PHP for %%D in (C D E) do if not defined PHP if exist "%%D:\xampp\php\php.exe" set "PHP=%%D:\xampp\php\php.exe"
 if not defined PHP for /f "delims=" %%P in ('where php 2^>nul') do if not defined PHP set "PHP=%%P"
 if not defined PHP (
-  echo [GAGAL] PHP tidak ditemukan. Pasang XAMPP dengan PHP 8.2 atau lebih baru, atau isi AFAI_PHP dengan lokasi php.exe.
+  echo [GAGAL] PHP tidak ditemukan. Pasang XAMPP dengan PHP 8.3 atau lebih baru, atau isi AFAI_PHP dengan lokasi php.exe.
   exit /b 1
 )
 set "VENV=python-service\.venv\Scripts\python.exe"
